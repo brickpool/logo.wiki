@@ -1,9 +1,9 @@
 # Undocumented LOGO! __0BA5__
 ## Aufbau, Funktionsweise und Programmierung
 
-Ausgabe Ar
+Ausgabe As
 
-Juni 2018
+Juli 2018
 
 ## Vorwort
 Dieses Handbuch beschreibt die Interna einer _LOGO!_ Kleinsteuerung Version __0BA5__, um unter Nutzung der PG-Schnittstelle darauf zuzugreifen. Die PG-Schnittstelle verwendet hierzu ein nicht dokumentiertes Protokoll zum Programm laden, lesen und zur Diagnose. 
@@ -59,6 +59,10 @@ Einzelheiten zum _LOGO!_-Adresslayout finden Sie in den folgenden Veröffentlich
     * [Speichernde Einschaltverzögerung](#SF27)
     * [Vor-/Rückwärtszähler](#SF2B)
     * [Asynchroner Impulsgeber](#SF2D)
+    * [Ein-/Ausschaltverzögerung](#SF2F)
+    * [Treppenlichtschalter](#SF31)
+    * [Meldetext](#SF34)
+    * [Analoger Schwellwertschalter](#SF35)
     * [Analogwertüberwachung](#SF39)
   * [Kapitel 5 - Sonstiger Speicher](#Kapitel5)
     * [Speicherbereich 1E00](#1E00)
@@ -1427,7 +1431,19 @@ Speicherbedarf: 12 -- 12 -- 20 --- 8 -- 12 --
 ```
 
 ## <a name="GF"></a>Grundfunktionen - GF
-Grundfunktionen sind einfache Grundverknüpfungsglieder der boolschen Algebra.
+Grundfunktionen sind einfache Grundverknüpfungsglieder der boolschen Algebra. Die Grundfunktionen verfügen bei einer __0BA5__ über drei Eingänge (hiervon ausgenommen ist die Grundfunktion NOT). 
+
+HEX        | BIN       | RAM (Bytes) | Bezeichnung der Grundfunktion
+-----------|-----------|-------------|------------------------------
+[01](#GF01)| 0000 0001 | 12          | AND (UND)
+[02](#GF02)| 0000 0010 | 12          | OR (ODER)
+[03](#GF03)| 0000 0011 | 4           | NOT (Negation, Inverter)
+[04](#GF04)| 0000 0100 | 12          | NAND (UND nicht)
+[05](#GF05)| 0000 0101 | 12          | NOR (ODER nicht)
+[06](#GF06)| 0000 0110 | 8           | XOR (exklusiv ODER)
+[07](#GF07)| 0000 0111 | 12          | AND mit Flankenauswertung
+[08](#GF08)| 0000 1000 | 12          | NAND mit Flankenauswertung
+>Tab: Liste _Grundfunktionen_
 
 ### Format im Speicher
 Die Formatlänge ist variabel und hat 4, 8 oder 12 Bytes = 2 Bytes `<GF> 00` + 0 bis 8 Bytes `<Eingänge>` + 0 bis 2 Bytes `FF FF`.
@@ -1483,17 +1499,178 @@ Auswertung:
 GF 00 [Nr,B2] [--,--] [Co,I2] [--,--]         // OR
 ```
 
-HEX | BIN       | RAM (Bytes) | Bezeichnung der Grundfunktion
-----|-----------|-------------|------------------------------
-01  | 0000 0001 | 12          | AND (UND)
-02  | 0000 0010 | 12          | OR (ODER)
-03  | 0000 0011 | 4           | NOT (Negation, Inverter)
-04  | 0000 0100 | 12          | NAND (UND nicht)
-05  | 0000 0101 | 12          | NOR (ODER nicht)
-06  | 0000 0110 | 8           | XOR (exklusiv ODER)
-07  | 0000 0111 | 12          | AND mit Flankenauswertung
-08  | 0000 1000 | 12          | NAND mit Flankenauswertung
->Tab: Liste _Grundfunktionen_
+### <a name="GF01"></a>AND
+Am Ausgang _Q_ erscheint der Signalzustand `1`, wenn alle Eingänge _I_ gleichzeitig den Signalzustand `1` aufweisen. Am Ausgang _Q_ erscheint der Signalzustand `0`, wenn mindestens ein Eingang _I_ den Signalzustand `0` hat.
+
+```
+    .---.
+I1--| & |
+I2--|   |
+I3--|   |--Q
+    '---'
+```
+>Abb: UND-Schaltsymbol
+
+```
+|   __    __    __   .-.  |
+|--o  o--o  o--o  o--|\|--|
+|   I1    I2    I3   '-'  |
+                      Q
+```
+>Abb: UND-Verknüpfung
+
+### <a name="GF02"></a>OR
+Am Ausgang _Q_ erscheint Signalzustand `1`, wenn mindestens ein Eingang _I_ den Signalzustand `1` hat. Am Ausgang _Q_ erscheint der Signalzustand `0`, wenn alle Eingänge _I_ gleichzeitig den Signalzustand `0` aufweisen. 
+
+```
+    .---.
+I1--|>=1|
+I2--|   |
+I3--|   |--Q
+    '---'
+```
+>Abb: ODER-Schaltsymbol
+
+```
+|   __ I1         |
+|--o  o---.       |
+|   __ I2 |  .-.  |
+|--o  o---+--|\|--|
+|   __ I3 |  '-'  |
+|--o  o---'   Q   |
+|                 |
+```
+>Abb: ODER-Verknüpfung
+
+### <a name="GF03"></a>NOT
+Am Ausgang _Q_ erscheint Signalzustand `1`, wenn der Eingang _I_ den Signalzustand `0` hat. Am Ausgang _Q_ erscheint der Signalzustand `0`, wenn der Eingänge _I_ den Signalzustand `1` aufweisen. 
+
+```
+   .---.
+I--| 1 |o--Q
+   '---'
+```
+>Abb: NICHT-Schaltsymbol
+
+```
+|         .-.  |
+|--o__o---|\|--|
+|         '-'  |
+    I      Q
+```
+>Abb: NICHT-Verknüpfung
+
+### <a name="GF04"></a>NAND
+Am Ausgang _Q_ erscheint der Signalzustand `0`, wenn alle Eingänge _I_ gleichzeitig den Signalzustand `1` aufweisen. Am Ausgang _Q_ erscheint der Signalzustand `1`, wenn mindestens ein Eingang _I_ den Signalzustand `0` hat. 
+
+```
+    .---.
+I1--| & |
+I2--|   |
+I3--|   |o--Q
+    '---'
+```
+>Abb: NICHT UND-Schaltsymbol
+
+```
+|      I1         |
+|--o__o---.       |
+|      I2 |  .-.  |
+|--o__o---+--|\|--|
+|      I3 |  '-'  |
+|--o__o---'   Q   |
+|                 |
+```
+>Abb: NICHT UND-Verknüpfung
+
+### <a name="GF05"></a>NOR
+Am Ausgang _Q_ erscheint Signalzustand `0`, wenn mindestens ein Eingang _I_ den Signalzustand `1` hat. Am Ausgang _Q_ erscheint der Signalzustand `1`, wenn alle Eingänge _I_ gleichzeitig den Signalzustand `0` aufweisen. 
+
+```
+    .---.
+I1--|>=1|
+I2--|   |
+I3--|   |o--Q
+    '---'
+```
+>Abb: NICHT ODER-Schaltsymbol
+
+```
+|                    .-.  |
+|--o__o--o__o--o__o--|\|--|
+|   I1    I2    I3   '-'  |
+                      Q
+```
+>Abb: NICHT ODER-Verknüpfung
+
+### <a name="GF06"></a>XOR
+Um am Ausgang _Q_ eine `1` zu erhalten muss entweder an dem Eingang _I1_ oder am anderen _I2_ der Signalzustand `1` anliegen. Die Bedingung gilt als nicht erfüllt, wenn an beiden Eingängen eine `1` anliegt. Dann erscheint Ausgnag _Q_ den Signalzustand `0`.
+
+```
+    .---.
+I1--| =1|
+I2--|   |--Q
+    '---'
+```
+>Abb: Exklusiv-ODER-Schaltsymbol
+
+I1 | I2 | Q
+---+----+--
+0  | 0  | 0
+1  | 0  | 1
+0  | 1  | 1
+1  | 1  | 0
+>Tab: Wahrheitstabelle 
+
+### <a name="GF07"></a>AND mit Flankensteuerung
+Der Ausgang Q nimmt nur dann den Signalzustand `1` an, wenn alle Eingänge _I_ den Signalzustand `1` haben und im vorherigen Zyklus mindestens ein Eingang _I_ den Signalzustand `0` hatte. Der Ausgang _Q_ bleibt für genau einen Zyklus auf `1`. Bevor der Ausgang _Q_ erneut den Signalustand `1` annehmen kann muss für mindestens einen Zyklus eine `0` anstehen. 
+
+```
+    .---.
+I1--|& ^|
+I2--|   |
+I3--|   |--Q
+    '---'
+```
+>Abb: UND-Schaltsymbol mit Flankensteuerung
+
+```
+       .  _______________  .  _______________  .
+    I1 ._| .   .   .   . |___| .   .   .   . |_.
+       .   .  ___________________________  .   .
+    I2 .___._| .   .   .   .   .   .   . |_.___.
+       .  _______________________  .  __________
+    I3 __| .   .   .   .   .   . |___| .   .   .
+       .   .   .___.   .   .   .___.   .___.   .
+     Q .___.___|   |___.___.___|   |___|   |___.
+Zyklus : 1 : 2 : 3 : 4 : 5 : 6 : 7 : 8 : 9 : 10:
+```
+Abb: Zeitdiagramm UND mit Flankensteuerung
+
+### <a name="GF08"></a>NAND mit Flankensteuerung
+Der Ausgang Q nimmt nur dann den Signalzustand `1` an, wenn mindestens ein Eingang _I_ den Signalzustand `0` hat und im vorherigen Zyklus alle Eingänge _I_ den Signalzustand `1` hatten. Der Ausgang _Q_ bleibt für genau einen Zyklus auf `1`. Bevor der Ausgang _Q_ erneut den Signalustand `1` annehmen kann muss für mindestens einen Zyklus eine `0` anstehen. 
+
+```
+    .---.
+I1--|& v|
+I2--|   |
+I3--|   |--Q
+    '---'
+```
+>Abb: NICHT UND-Schaltsymbol mit Flankensteuerung
+
+```
+       .  ___________  .   .  _______________  .
+    I1 ._| .   .   . |_.___._| .   .   .   . |_.
+       .   .  ___________________________  .   .
+    I2 .___._| .   .   .   .   .   .   . |_.___.
+       .  _______________________  .  __________
+    I3 __| .   .   .   .   .   . |___| .   .   .
+       .   .   .   .   .___.       .___.   .___.
+     Q .___.___.___.___|   |___.___|   |___|   |
+Zyklus : 1 : 2 : 3 : 4 : 5 : 6 : 7 : 8 : 9 : 10:
+```
+Abb: Zeitdiagramm NICHT UND mit Flankensteuerung
 
 ## <a name="SF"></a>Sonderfunktionen - SF
 Sonderfunktionen sind ähnlich wir die Grundfunktionen im Speicher abgelegt. Neben den Verknüpfungseingängen beinhalten diese jedoch Zeitfunktionen, Remanenz und verschiedenste Parametriermöglichkeiten.
@@ -1817,107 +1994,6 @@ Beispiel:
 22 80 01 00 02 00 1F CD 00 00 00 00 // Ausschalterzögerung 55:59 (h: m)
 ```
 
-## <a name="SF2F"></a>Ein-/Ausschaltverzögerung
-Mit der Funktion _Ein-/Ausschaltverzögerung_  wird das Setzen sowie das Zurücksetzen des Ausgangs Q um die programmierte Zeitdauer _TH_ bzw. _TL_ verzögert. Die Einschaltverzögerung wird gestartet, wenn das Eingangssignal an _Trg_ von `0` auf `1` wechselt (positive Signalflanke). Mit dem Start läuft die programmierte Zeitdauer TH ab. Wenn die Zeitdauer (Ta > TH) abgelaufen ist, liefert der Ausgang Q den Signalzustand `1`.
-
-Wenn der Signalzustand am Eingang _Trg_ wieder auf `0` wechselt (negative Signalflanke), läuft die parametrierte Zeitdauer _TL_ ab. Der Ausgang _Q_ bleibt gesetzt, solange die Zeitdauer _Ta_ läuft. Nach dem Ablauf der Zeitdauer _TL_ (Ta > TL) wird der Ausgang _Q_ zurückgesetzt. 
-
-![alt text][Ein-Ausschaltverzoegerung]
->Abb: Dialog _Ein-/Ausschaltverzögerung_
-
-Die Flags für Remanenz und Parameterschutz sowie die Beschaltung von Eingang _Trg_ und die Zeit-Parameter _TH_ und _TL_ werden im Mode _STOP_ abgefragt. Der Zeitoperand _Ta_ und der Signalzustand am Ausgang _Q_ sind im Mode _RUN_ abfragbar. 
-
-RAM/Rem/Online: 12/3/6
-
-### Darstellungsformat im Ladespeicher
-
-```
-2F 40  00 00  03 80    E9 43 00 00 FF FF
-2F 40 [00 00] [03 80] [E9 43] 00 00 FF FF
-SF Pa [Trg  ] [Par          ] 00 00 FF FF
-SF Pa [Trg  ] [TH   ] [TL   ] 00 00 FF FF
-```
-
-```
-SF: Funktionsblock, siehe Liste Sonderfunktionen
-Pa: Funktionsblockparameter
-   MSB --+--+--+--*++++ LSB
-       b7 b6 b5 b4 0000
-
-    b7: Remanenz; 1 = aktiv, 0 = nein
-    b6: Parameterschutz; 0 = aktiv, 1 = inaktiv (Standard)
-
-Trg: Eingang Trg (Co oder GF/SF)
-Par: siehe Zeitverhalten
-  TH: Einschaltzeit, nach der der Ausgang eingeschaltet wird
-  TH: Ausschaltzeit, nach der der Ausgang ausgeschaltet wird
-```
-
-### Format im Online-Test
-
-```
-send> 55 13 13 01 0A AA 
-recv< 06 
-recv< 55 11 11 46 00
-22 8D
-11 2A
-06
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-50 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00
-04 00 00 00 01 80
-AA
-
-55 11 11 46 00 22 8D 11 2A 06
-55 [11 11] [4A 00] [22 8D] 11 2A 06
-Co [Fc   ] [Bc   ] [Chk  ] C1 C2 C3
------------------------------------
-04 00 00 00 01 80 AA
-04 00 00 00 [01 80] AA
-Pa          [Ta   ] Ed
-```
-
-```
-Co: Kontrollbefehl = 55
-Fc: PG-Funktion = 1111
-Bc: 16bit-Wert; Anzahl Datenbytes (inkl. Extrabytes)
-  B1 B2
-   \ /
-   / \
-  B1 B2
-  00 4A = 74 (DEC)
-
-Chk: Schaltprogramm Checksum
-C1: Anzahl Bytes für Blöcke
-C2: Anzahl Bytes für Klemmen
-C3: Anzahl Extrabytes
-Pa: Funktionsbeschreibung Ta
-    Pa = 0; Ta stop; Ta = 0 (Standard)
-    Pa = 2: Ta stop; Ta = TH
-    Pa = 4: Ta läuft; Ta < TH
-    Pa = 8: Ta läuft; Ta < TL
-
-Ta: Aktuelle Zeit, siehe Zeitverhalten
-
-Ed: AA = Ende Trennzeichen
-```
-
-Auswertung:
-```
-55 11 11    // Kontrollbefehl; Antwort Online-Test
-46 00       // 70 Bytes folgen (exkl. AA)
-22 8D       // Schaltprogramm Prüfsumme
-11          // 17 Bytes für Blöcke im Datenfeld
-2A          // 42 Bytes für Klemmen im Datenfeld
-06          // 6 Extra Bytes im Datenfeld
-00 00....00 // B,I,M,Q,C,S,AI,AM,AQ (17+42 Bytes)
-04          // Ta läuft; Ta < TH
-00 00 00    // VB = 0; VW = 0;
-01 80       // Ta = 1s; Zeitbasis (m:s)
-AA          // Befehlsende Trennzeichen
-```
-
 ## <a name="SF23"></a>Stromstoßrelais
 Bei der Funktion _Stromstoßrelais_ wechselt der Ausgang _Q_ bei jedem elektrischen Impuls am Eingang _Trg_ sein Signalzustand. Ist der Ausgang _Q_ zurückgesetzt (`0`) so wird er gesetzt (`1`) ist der Ausgang _Q_ gesetzt (`1`) wird dieser zurückgesetzt (`0`).
 
@@ -2086,6 +2162,7 @@ R: Eingang R (Co oder GF/SF)
 ```
 
 ## <a name="SF27"></a>Speichernde Einschaltverzögerung
+Wenn der Eingang _Trg_ ein- und wieder ausschaltet wird, startet die parametrierbare Zeit _T_. Der Ausgang _Q_ wird nach Ablauf dieser Zeit _T_ auf `1` gesetzt. Über den Eingang _R_ wird die Zeit für die Einschaltverzögerung zurückgesetzt und der Ausgang _Q_ erhält den Signalzustand `0`. Das Rücksetzen an _R_ hat Vorrang vor _Trg_. 
 
 ![alt text][Speichernde_Einschaltverzoegerung]
 >Abb: Dialog _Speichernde Einschaltverzögerung_
@@ -2275,9 +2352,154 @@ Par:
   TL: Parameter TL (Impulspausendauer), siehe Zeitverhalten
 ```
 
+## <a name="SF2F"></a>Ein-/Ausschaltverzögerung
+Mit der Funktion _Ein-/Ausschaltverzögerung_  wird das Setzen sowie das Zurücksetzen des Ausgangs Q um die programmierte Zeitdauer _TH_ bzw. _TL_ verzögert. Die Einschaltverzögerung wird gestartet, wenn das Eingangssignal an _Trg_ von `0` auf `1` wechselt (positive Signalflanke). Mit dem Start läuft die programmierte Zeitdauer TH ab. Wenn die Zeitdauer (Ta > TH) abgelaufen ist, liefert der Ausgang Q den Signalzustand `1`.
+
+Wenn der Signalzustand am Eingang _Trg_ wieder auf `0` wechselt (negative Signalflanke), läuft die parametrierte Zeitdauer _TL_ ab. Der Ausgang _Q_ bleibt gesetzt, solange die Zeitdauer _Ta_ läuft. Nach dem Ablauf der Zeitdauer _TL_ (Ta > TL) wird der Ausgang _Q_ zurückgesetzt. 
+
+![alt text][Ein-Ausschaltverzoegerung]
+>Abb: Dialog _Ein-/Ausschaltverzögerung_
+
+Die Flags für Remanenz und Parameterschutz sowie die Beschaltung von Eingang _Trg_ und die Zeit-Parameter _TH_ und _TL_ werden im Mode _STOP_ abgefragt. Der Zeitoperand _Ta_ und der Signalzustand am Ausgang _Q_ sind im Mode _RUN_ abfragbar. 
+
+RAM/Rem/Online: 12/3/6
+
+### Darstellungsformat im Ladespeicher
+
+```
+2F 40  00 00  03 80    E9 43 00 00 FF FF
+2F 40 [00 00] [03 80] [E9 43] 00 00 FF FF
+SF Pa [Trg  ] [Par          ] 00 00 FF FF
+SF Pa [Trg  ] [TH   ] [TL   ] 00 00 FF FF
+```
+
+```
+SF: Funktionsblock, siehe Liste Sonderfunktionen
+Pa: Funktionsblockparameter
+   MSB --+--+--+--*++++ LSB
+       b7 b6 b5 b4 0000
+
+    b7: Remanenz; 1 = aktiv, 0 = nein
+    b6: Parameterschutz; 0 = aktiv, 1 = inaktiv (Standard)
+
+Trg: Eingang Trg (Co oder GF/SF)
+Par: siehe Zeitverhalten
+  TH: Einschaltzeit, nach der der Ausgang eingeschaltet wird
+  TH: Ausschaltzeit, nach der der Ausgang ausgeschaltet wird
+```
+
+### Format im Online-Test
+
+```
+send> 55 13 13 01 0A AA 
+recv< 06 
+recv< 55 11 11 46 00
+22 8D
+11 2A
+06
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+50 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00
+04 00 00 00 01 80
+AA
+
+55 11 11 46 00 22 8D 11 2A 06
+55 [11 11] [4A 00] [22 8D] 11 2A 06
+Co [Fc   ] [Bc   ] [Chk  ] C1 C2 C3
+-----------------------------------
+04 00 00 00 01 80 AA
+04 00 00 00 [01 80] AA
+Pa          [Ta   ] Ed
+```
+
+```
+Co: Kontrollbefehl = 55
+Fc: PG-Funktion = 1111
+Bc: 16bit-Wert; Anzahl Datenbytes (inkl. Extrabytes)
+  B1 B2
+   \ /
+   / \
+  B1 B2
+  00 4A = 74 (DEC)
+
+Chk: Schaltprogramm Checksum
+C1: Anzahl Bytes für Blöcke
+C2: Anzahl Bytes für Klemmen
+C3: Anzahl Extrabytes
+Pa: Funktionsbeschreibung Ta
+    Pa = 0; Ta stop; Ta = 0 (Standard)
+    Pa = 2: Ta stop; Ta = TH
+    Pa = 4: Ta läuft; Ta < TH
+    Pa = 8: Ta läuft; Ta < TL
+
+Ta: Aktuelle Zeit, siehe Zeitverhalten
+
+Ed: AA = Ende Trennzeichen
+```
+
+Auswertung:
+```
+55 11 11    // Kontrollbefehl; Antwort Online-Test
+46 00       // 70 Bytes folgen (exkl. AA)
+22 8D       // Schaltprogramm Prüfsumme
+11          // 17 Bytes für Blöcke im Datenfeld
+2A          // 42 Bytes für Klemmen im Datenfeld
+06          // 6 Extra Bytes im Datenfeld
+00 00....00 // B,I,M,Q,C,S,AI,AM,AQ (17+42 Bytes)
+04          // Ta läuft; Ta < TH
+00 00 00    // VB = 0; VW = 0;
+01 80       // Ta = 1s; Zeitbasis (m:s)
+AA          // Befehlsende Trennzeichen
+```
+
+## <a name="SF31"></a>Treppenlichtschalter
+Mit einem positiven Flankenwechsel (von `0` auf `1`) am Eingang _Trg_ wird der Ausgang _Q_ auf `1` gesetzt. Die parametrierte Zeit _T_ läuft ab, sofern ein negativer Flankenwechsel (von `1` auf `0`) erfolgt. Erreicht die ablaufende Zeit _Ta_ die Zeit _T_, dann wird der Ausgang _Q_ auf `0` zurückgesetzt. Ein erneuter Eingangsimpuls am Eingang _Trg_ setzt die ablaufende Zeit _Ta_ zurück, sofern die Zeit _T_ noch nicht erreicht wurde. Vor Ablauf der Zeit kann eine Ausschaltvorwarnung mit einer Vorwarnzeit _T!_ und Vorwarndauer _T!L_ gegeben werden. 
+
+RAM/Rem/Online: 12/3/?
+
+```
+      _      __ 
+Trg _| |____|  |______________________________
+     .___________________           _____
+  Q _| .    .            |_________|     |____
+       ._________________________________.
+ Ta ___|    .            .         .     |____
+            .            :<- T!L ->:     .
+            .            :<-- T! ------->:
+            :<-- T --------------------->:
+```
+Abb: Zeitdiagramm Treppenlichtschalter
+
+## <a name="SF34"></a>Meldetext
+Diese Funktion zeigt Meldetexte und Parameter anderer Blöcke im Betriebszustand _RUN_ der _LOGO!_ Kleinsteuerung auf dem integriertem Display an. 
+
+Wenn der Zustand am Eingang _En_ von `0` auf `1` wechselt, wird der parametrierte Meldetext (Text _Txt_, Aktualwert _Par_, Uhrzeit _Time_ oder _EnTime_, Datum _Date_ oder _EnDate_) ausgegeben und Ausgang _Q_ gesetzt. Wechselt der Zustand am Eingang _En_ von `1` nach `0` wird der Meldetext ausgeblendet und der Ausgang _Q_ zurückgesetzt, sofern keine Quittierung aktiviert wurde (_Ack_ = `Off`). Der Meldetext bleibt dagegen bei aktiver Quittierung bestehen (Ack = On), bis die Meldung mit der Taste _OK_ quittiert wird. Solange _En_ den Zustand `1` behält, kann der Meldetext nicht quittiert werden und Ausgang _Q_ bleibt gesetzt. Wurden mehrere Meldetextfunktionen ausgelöst, wird der Meldetext angezeigt, der den höchsten Prioritätswert (Wertebereich 0..30) für den Parameter _P_ besitzt. 
+
+RAM/Rem/Online: 8/-/?
+
+## <a name="SF35"></a>Analoger Schwellwertschalter
+Die Funktion liest den Analogwert des Signals ein, das an dem Analogeingang _Ax_ anliegt. Der Ausgang _Q_ wird in Abhängigkeit von dem eingestellten Schwellwert _On_ und dem Differenzwert _d_ gesetzt oder zurückgesetzt. 
+
+RAM/Rem/Online: 16/-/?
+
 ## <a name="SF39"></a>Analogwertüberwachung
+Mit steigender Flanke (wechsel von `0` nach `1`) am Eingang _En_ wird der Wert am analogen Eingang _Ax_ gespeichert (_Aen_). Der Ausgang _Q_ auf wird auf `1` gesetzt, sobald der Analogwert am Eingang _Ax_ den gespeicherten Analogvergleichswert _Aen_ zuzüglich eines parametrierbaren Differenzwerts unter- oder überschreitet. 
 
 RAM/Rem/Online: 20/-/?
+
+```
+           ___________________________
+    En ___|                           |__________
+          .  ***              ****    .
+Aen+d1 ---.-*---*------------*----**--.---------*
+Aen    ---**.---.***--------*.----.-****-------*-
+Aen-d2 --*--.---.---**-----*-.----.-----**----*--
+        *   .   .   . ***** . .   .       ****
+    Ax *    .___.   .______. .____.    
+     Q _____|   |___|      |_|    |______________
+```
+Abb: Zeitdiagramm Analogwertüberwachung
 
 ### Darstellungsformat im Ladespeicher
 ```
@@ -2300,7 +2522,8 @@ Ax: Eingang Ax (Co oder GF/SF)
 Par:
   A: Verstärkung (Gain) (+/-10,00)
   B: Nullpunktverschiebung (Offset) (+/-10000)
-  Delta: Differenzwert unter Aen-/Ein-/Ausschwellwert (+/-20000)
+  d1: Differenzwert über Aen: Ein-/Ausschwellwert (+/-20000)
+  d2: Differenzwert unter Aen: Ein-/Ausschwellwert (+/-20000)
   p: Anzahl der Nachkommastellen (0,1,2,3)
 
   C8 = 1100 1000 = 200
@@ -2484,19 +2707,22 @@ Dieses Handbuch beschreibt ausschließlich das _LOGO!_ Gerät in der Version __0
 
 Zusätzlich noch die Bestellnummern der __0BA5__ Hardware:
 
-Variante | Bezeichnung          | Bestellnummer
----------|----------------------|-------------------
-Basic    | _LOGO!_ 12/24RC \*   | 6ED1052-1MD00-0BA5
-Basic    | _LOGO!_ 24 \*        | 6ED1052-1CC00-0BA5
-Basic    | _LOGO!_ 24RC (AC)    | 6ED1052-1HB00-0BA5
-Basic    | _LOGO!_ 230RC (AC)   | 6ED1052-1FB00-0BA5
-Pure     | _LOGO!_ 12/24 RCo \* | 6ED1052-2MD00-0BA5
-Pure     | _LOGO!_ 24o \*       | 6ED1052-2CC00-0BA5
-Pure     | _LOGO!_ 24 RCo (AC)  | 6ED1052-2HB00-0BA5
-Pure     | _LOGO!_ 230 RCo      | 6ED1052-2FB00-0BA5
+Variante | Bezeichnung          | Bestellnummer       | SIPLUS-Typ \**
+---------|----------------------|---------------------|-------------------------
+Basic    | _LOGO!_ 12/24RC \*   | 6ED1 052-1MD00-0BA5 | 6AG1 052-1MD00-2BA5
+Basic    | _LOGO!_ 24 \*        | 6ED1 052-1CC00-0BA5 | 6AG1 052-1CC00-2BA5
+Basic    | _LOGO!_ 24RC (AC)    | 6ED1 052-1HB00-0BA5 | 6AG1 052-1HB00-2BA5
+Basic    | _LOGO!_ 230RC (AC)   | 6ED1 052-1FB00-0BA5 | 6AG1 052-1FB00-2BA5
+Pure     | _LOGO!_ 12/24 RCo \* | 6ED1 052-2MD00-0BA5 | 6AG1 052-2MD00-2BA5/2BY5
+Pure     | _LOGO!_ 24o \*       | 6ED1 052-2CC00-0BA5 | 6AG1 052-2CC00-2BA5/2BY5
+Pure     | _LOGO!_ 24 RCo (AC)  | 6ED1 052-2HB00-0BA5 | 6AG1 052-2HB00-2BA5/2BY5
+Pure     | _LOGO!_ 230 RCo      | 6ED1 052-2FB00-0BA5 | 6AG1 052-2FB00-0BA5/2BY5
 >Tab: __0BA5__ Bestellnummern
 
-\*: zusätzlich mit Analogeingängen
+\*: zusätzlich mit Analogeingängen<br />
+\**: _LOGO!_ Steuerung für den Einsatz unter erschwerten Umgebungsbedingungen mit erweitertem Temperaturbereich von -25°C (__2BA5__) / -40 °C (__2BY5__) bis +70 °C. 
+
+
 
 ## <a name="Abk"></a>Verwendete Abkürzungen
 - __0BA5__: _LOGO!_ Kleinsteuerung der 6. Generation (wird in diesem Handbuch beschrieben)
@@ -2506,6 +2732,7 @@ Pure     | _LOGO!_ 230 RCo      | 6ED1052-2FB00-0BA5
 - __AND__: Und-Verknüpfung
 - __Ax__: Analogkomparator Eingang _Ax_
 - __Ay__: Analogkomparator Eingang _Ay_
+- __d__ (_delta_): Analoger Differenzwert
 - __dA__: Differenzwert von _Ax_ - _Ay_
 - __AQ__: Analoger Ausgang
 - __B__: Nullpunktverschiebung (Offset)
