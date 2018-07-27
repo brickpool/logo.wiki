@@ -1,11 +1,11 @@
 # LOGO! TD Protokoll Referenz Handbuch
 
-Ausgabe Am
+Ausgabe An
 
-Juni 2018
+Juli 2018
 
 ## Vorwort
-Mit der Einführung der 7. _LOGO!_ Generation __0BA6__ im Jahre 2008 hat _Siemens_ die Möglichkeit geschaffen ein abgesetztes Text-Display via seriellen Kabel anzuschalten. Durch Einsatz des Displays wurden die Einsatzgebiete der _LOGO!_ Kleinsteuerung erweitert. Das Display bietet neben dem Anzeigen von Meldungen auch die Bedienung und Parametrisierung im Betriebsmodus _RUN_. Leider wurde das verwendete Kommunikationsprotokoll von _Siemens_ nicht offengelegt, daher ist diese Funktionserweiterung für die Anschaltung an andere Kommunikationsnetz bislang unmöglich. In Versuchsreihen konnte ein Teil des Protokolls entschlüsselt werden. Die Ergebnisse wurden in Form des vorliegenden Handbuches dokumentiert. 
+Mit der Einführung der 7. _LOGO!_ Generation __0BA6__ im Jahre 2008 hat _Siemens_ die Möglichkeit geschaffen ein abgesetztes Text-Display via seriellen Kabel anzuschalten. Durch Einsatz des Displays wurden die Einsatzgebiete der _LOGO!_ Kleinsteuerung erweitert. Das Display bietet neben dem Anzeigen von Meldungen auch die Bedienung und Parametrisierung im Betriebsmodus _RUN_. Leider wurde das verwendete Kommunikationsprotokoll von _Siemens_ nicht offengelegt, daher ist diese Funktionserweiterung für die Anschaltung an andere Kommunikationsnetze bislang unmöglich. In Versuchsreihen konnte ein Teil des Protokolls entschlüsselt werden. Die Ergebnisse wurden in Form des vorliegenden Handbuches dokumentiert. 
 
 Dieses Handbuch richtet sich an Personen, die mit einer Siemens _LOGO!_ Kleinsteuerung vom Typ __0BA6__ über die Schnittstelle des _Text Displays_ kommunizieren wollen. Die Schnittstelle verwendet ein _PROFIBUS_ Anwendungs-Protokoll zur Bedienung und Anzeige am _Text Displays_, welches hier als _TD_-Protokoll bezeichnet wird. In diesem Handbuch wird beschrieben, wie Nachrichten erstellt werden und wie Transaktionen mithilfe des _TD_-Protokolls ausgeführt werden.
 
@@ -1399,7 +1399,7 @@ Einstellungen für Meldetexte:
 * __Q__: bleibt gesetzt, solange der Meldetext ansteht
 
 
-Das Folgende Beispiel zeigt die Abfrage und die Antwort zwei aufeinander folgende Meldetexte:
+Das Folgende Beispiel zeigt die Abfrage und die Antwort von zwei aufeinander folgenden Meldetexten:
 ```
 send> 68 00 09 00 09 68 80 7F 06 06 01
 01 00 01 61
@@ -1443,7 +1443,7 @@ Txt: maximal 24 ASCII Zeichen, aufgefüllt mit Leerzeichen (20h)
     Sonderzeichen:
       80: Pfeil nach oben '^'
       81: Pfeil nach unten 'v'
-Pa: Parameter, Bedeutung unbekannt
+Pa: Parameter oder Aktualwerte
       0000: 
       2000: 
 Pn: Füllbyte an Stelle n (n = 1..6)
