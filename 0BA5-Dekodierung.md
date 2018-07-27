@@ -1,7 +1,7 @@
 # Undocumented LOGO! __0BA5__
 ## Aufbau, Funktionsweise und Programmierung
 
-Ausgabe As
+Ausgabe At
 
 Juli 2018
 
@@ -22,6 +22,10 @@ Wertvolle Informationen finden Sie in den folgenden Veröffentlichungen:
 
 Einzelheiten zum _LOGO!_-Adresslayout finden Sie in den folgenden Veröffentlichungen:
   * neiseng @ [https://www.amobbs.com](https://www.amobbs.com/thread-3705429-1-1.html "Siemens LOGO! Pictures") dekodierte den Datenadressraum einer __0BA5__ (@post 42)
+
+Einzelheiten zum _LOGO!-P-Bus_ finden Sie in den folgenden Veröffentlichungen:
+  * [http://www.mikrocontroller.net](http://www.mikrocontroller.net/articles/Siemens_Logo)
+  * superbrudi @ [https://support.industry.siemens.com](https://support.industry.siemens.com/tf/ww/de/posts/ansteuerung-logo-td-per-serieller-schnittstelle/30293/)
 
 ## Inhalt
 
@@ -261,7 +265,33 @@ Aktuelle Analogwerte  | R     | N
 >Tab: Unterstützte Datenkommunikation mit Programmiergerät
 
 ### Bussystem
-Das Bussystem kann unterteilt werden in ein Rückwandbus und Peripheriebus. Der Rückwandbus ist ein interner Bus der optimiert ist für die interne Kommunikation im Basismodul. Der Peripheriebus wird auch als _P-Bus_ bezeichnet. Hierüber läuft der Datenverkehr zwischen dem Basismodul und den Erweiterungsmodulen. An der rechten Seite vom Basismodul befindet dich die Schnittstelle für den _P-Bus_. Über Busverbinder werden die Erweiterungsmodule an den P-Bus vom Basismodul verbunden.
+Das Bussystem kann unterteilt werden in ein Rückwandbus und Peripheriebus. Der Rückwandbus ist ein interner Bus der optimiert ist für die interne Kommunikation im Basismodul. Der Peripheriebus dient als Schnittstelle für Erweiterungsmodule und wird auch als _P-Bus_ bezeichnet. Hierüber läuft der Datenverkehr zwischen dem Basismodul und den Erweiterungsmodulen. An der rechten Seite vom Basismodul befindet sich hinter eine Klappe die Schnittstelle für den _P-Bus_. Über Busverbinder werden die Erweiterungsmodule untereinander und mit dem Basismodul verbunden. 
+
+```
+        .-----------.
+    .---'           '---.
+    |              ###  |
+.---'               :   '---.
+|                   :       |
+|                   :       |
+'-------------------:-------'
+                    :
+              .......
+              :
+              v
+ .-------------------------.
+ |  O   O   O   O   O   O  |
+ '-------------------------'
+  GND SCK MOSI MISO VCC GND
+    6   5   4   3   2   1
+```
+>Abb: Pin-Belegung _P-Bus_
+
+Beim _P-Bus_ handelt es sich um einen seriellen Bus, dem Serial Peripheral Interface (SPI). Der SPI-Bus wurde von Motorola für den Master-Slave-Betrieb zwischen Prozessoren und Komponenten entwickelt. Er arbeitet synchron und eignet sich besonders für die Signalverarbeitung und wurde wohl deshalb von _Siemens_ für die Kommunikation zwischen Basis- und Erweiterungsmodule ausgewählt. 
+
+Der _P-Bus_ hat sechs Anschlüsse, nutzt aber nur drei Steuerleitungen für die synchrone Kommunikation zwischen Basismodul (Master) und Erweiterungsmodul (Slave): Zwei Signalleitungen übertragen die Signale "Master Output, Slave Input" (MOSI) und "Master Input, Slave Output" (MISO), die dritte Signalleitung ist für das Taktsignal der Slaves (SCK). Zwei Leitungen werden für die Spannungsversorgung (VCC und GND) genutzt und es existiert eine zusätzliche Leitung für Masse (GND).
+
+Das Taktsignal wird im Basismodul generiert und an alle Erweiterungsmodule geführt. Die Taktfrequenz beträgt bei einer __0BA5__ 250kHz (spätere Versionen nutzen Taktraten bis zu einem Megahertz, bspw. __0BA8__). Über die MOSI-Leitung wird das Ausgangssignal des Basismoduls zu den Erweiterungsmodulen geführt und über die MISO-Leitung das Ausgangssignal eines Erweiterungsmodul zurück zum Basismodul. 
 
 Hinsichtlich der Spannungsklassen gelten Regeln, die beim Verbinden mit dem _P-Bus_ beachtet werden müssen! Detaillierte Informationen zur Integration der Erweiterungs- bzw. Kommunikationsmodule (Einbaureihenfolge etc.) finden sich im _LOGO!_ Handbuch. 
 
