@@ -4,3 +4,4 @@
   * [PG Protocol (en)](PG-Protocol)
   * [TD Protokoll (de)](TD-Dekodierung)
 * [DTE Interface (en)](DTE-Interface)
+* [Hardware (de)](Hardware)
