@@ -1,40 +1,70 @@
 # LOGO! Hardware
 ## Aufbau, Absicherung und Programmierung
 
-Ausgabe Aa
+Ausgabe Ab
 
 Juli 2018
 
 ## Normen
 Es gilt DIN IEC 61131-3 für eine normgerechte SPS.
 
+## Eingangsschutzschaltung 24V
+
+Bauteile
+* 4A SMD-Sicherung OMF-125
+* Woderstand 0 Ohm
+* Kondensator 22nF, 220nF, ...
+* Unidirektionale Suppressordiode PJ1409 FMX
+* Gleichrichter UG18
+* Elektrolytkondensator 220uF 35V
+
+Eingangsschutzschaltung:
+```
+24V     4A      ___                         
+L+ o--|Fuse|---|___|--+--------+----|>|----+--------+--------+--o
+      OMF-125    0    |        |    UG18   |        |        |
+                      |        |           |        |        |
+                     _|_      _|_          Z       ===      _|_ 
+                     --- 22n  --- 220n     | FMX   --- 220u ---
+                      |        |           |        |        |
+                      |        |           |        |        |
+ M o------------------+--------+-----------+--------+--------+--o
+                      |
+                     ===
+```
+>Abb: Eingangsschutzschaltung 24V
 
 ## Eingangsschaltkreise
+Allgemeine Beschreibung für Eingangsschaltkreise nach IEC 61131-2 _Input Types 1, 2, 3_ findet sich bei [Beckhoff](http://ftp.beckhoff.com/download/document/Application_Notes/DK9221-0909-0008.pdf). 
+
+Folgend die Beschaltung einer _LOGO!_ __0BA5__
 
 ### Eingang 12/24V DC
-
-```
-    ....
-    :
-----o L+                              o +Ub = 5V
-    :                               __|___________     ____
- I1 :    ___                ___    |  1           |   | 
--->-o---|___|---+------+---|___|--3| 1/6 HEF4050B |2--| MCU
-    :    3K6    |      |    270K   |______________|   |____
-    :          _|_    .-.                     |8
-    :       C1 ---    | | R2                 ===
-----o M         |     '-'
-    :           |      |
-    :...       ===    ===
-```
->Abb: Eingangsbeschaltung 12/24V DC
-
-### Eingang 100-240V AC/DC
+_LOGO!_ Variante mit __12/24__ bzw. __24__ in der Typenbezeichnung: 
 
 ```
       ....
       :
-.-----o L+                                  
+  ----o L+                              o +Ub = 5V
+      :                               __|___________     ____
+   I1 :    ___                ___    |  1           |   | 
+  -->-o---|___|---+------+---|___|--3| 1/6 HEF4050B |2--| MCU
+      :    3K6    |      |    270K   |______________|   |____
+      :          _|_    .-.                     |8
+      :       C1 ---    | | R2                 ===
+  ----o M         |     '-'
+      :           |      |
+      :...       ===    ===
+```
+>Abb: Eingangsbeschaltung 12/24V DC
+
+### Eingang 100-240V AC/DC
+_LOGO!_ Variante mit __230__ in der Typenbezeichnung: 
+
+```
+      ....
+  |   :
+.-+---o L1                                  
 |     :                                       o +Ub = 5V
  /    :                                     __|___________     ____
 |  I1 :   ___            ___        ___    |  1           |   | 
@@ -42,36 +72,94 @@ Es gilt DIN IEC 61131-3 für eine normgerechte SPS.
       :  390K        |    R7   |    270K   |______________|   |____
       :             _|_       .-.                     |8
       :        100n ---       | | R8                 ===
-                     |        '-'
-                     |         |
-                    ===       ===
+  ----o N            |        '-'
+      :              |         |
+      :...          ===       ===
 ```
 >Abb: Eingangsbeschaltung 100-240V AC/DC
 
 
 ## Ausgangssschaltkreise
+Folgend die Beschaltung einer _LOGO!_ __0BA5__
 
 ### Relais-Ausgang
+An die Ausgänge können verschiedene Lasten angeschlossen werden, z.B. Lampen, Leuchtstoffröhren, Motoren, Schütze usw. Siehe folgend die Eigenschaften der an die _LOGO!_ Variante mit Relaisausgang (Typenbezeichnung mit Buchstabe __R__) angeschlossenen Lasten:
 
+Spannung AC | ohmsche Last | induktive Last \*
+------------|--------------|------------------
+12/24V AC   | max. 10 A    | max. 2 A
+115/120V AC | max. 10 A    | max. 3 A
+230/240V AC | max. 10 A    | max. 3 A
+>Tab: Schaltvermögen bei Wechselspannung
+
+Spannung DC | ohmsche Last | induktive Last \*
+------------|--------------|------------------
+12/24V DC   | max. 10 A    | max. 2 A
+120V DC     | max. 0,2 A   | max. 0,2 A
+240V DC     | max. 0,1 A   | max. 0,1 A
+>Tab: Schaltvermögen bei Gleichspannung
+
+\*) stark induktive Last nach IEC 947-5-1 DC13/AC15
+
+Das Relais schaltet ein, wenn der zugehörige Microcontrollerausgang _high_ ist. 
 ```
-                            ...       240V AC
-            +Ub = 24V o       :        24V DC o
-                      |       :2              |
-                .-----+   .---o--(L)--|Fuse|--'
+                            ...           240V AC
+             +Ub = 9V o       :            24V DC o
+                      |       :2                  |
+                .-----+   .---o--(L1/L+)--|Fuse|--'
                 |    _|_  |   :
                 |   |___|--/  : Q1 240V/10A
                 |     |   |   : 
-  ____          '-|<|-+   '---o--(N,M)
-      |    ___        |       :1
-  MCU |---|___|--+---|< NPN   :
-  ____|    47K   |    |E      :
-                .-.   |
-            27K | |   |
-                '-'   |
-                 |    |
-                ===  ===
+  ____          '-|<|-+   '---o--.
+      |    ___        |       :1 |
+  MCU |---|___|--+---|< NPN   :  |
+  ____|    47K   |    |E      :  |
+                .-.   |         .-.
+            27K | |   |         | | RL
+                '-'   |         '-'
+                 |    |          |
+                ===  ===        === (N/M)
 ```
 >Abb: Relais-Ausgang
+
+### Transistor-Ausgang
+_LOGO!_ Varianten mit _Transistorausgängen_ (Buchstabe __R__ in der Typenbezeichnung fehlt) sind kurzschluss- und überlastfest. Der Ausgang ist P-schaltend, kann einen maximalen Ausgangsstrom von 0,3 A schalten und besitzt eine Kurzschlussstrombegrenzung von ca. 1 A. Zum Einsatz kommt ein Infineon Leistungs-MOSFET mit Ladungspumpe und stromgesteuertem Eingang vom Typ TS4140. Eine getrennte Einspeisung der Lastspannung ist nicht vorgesehen. 
+
+__Hinweis:__ Beim Einschalten der _LOGO!_ Variante mit _Transistorausgang_ wird ca. 50 Mikrosekunden lang das Signal `1` an die Digitalausgänge gesendet. Eine Parallelschaltung von Ausgängen zur Leistungserhöhung ist nicht zulässig. 
+
+Bauteile
+* 4A SMD-Sicherung OMF-125
+* SMD PROFET ITS 4140N
+* Schottky Diode / Gleichrichter PJ1539 SK34
+* Kondensator 10nF, ...
+
+Der PROFET trennt die Verbindung nach Plus und schaltet durch, wenn der zugehörige Microcontrollerausgang _high_ ist. 
+```
+    ...
+24V : L+ 4A       SK34
+ ---o--|Fuse|--+--|>|---------------.
+    :  OMF125 _|_                   |
+    :         --- 220n              |
+               |                    |
+              ===               2/4 |    :
+                                 ||-+    :
+                           TS4140||<-    : 
+                             +---||-+    : 24V/0.3A
+    ____                     |  1   |3   :
+        |    ___             |      |  Q :1
+    MCU |---|___|--+----+---|< NPN  '----o---.
+    ____|    10K   |    |    |E          :   |
+                  .-.  _|_   |           :  .-.
+              3K3 | |  ---   |           :  | | RL
+                  '-'   |    |           :  '-'
+                   |    |    |           :   |
+                  ===  ===  ===        --o---'
+                                       M :2
+                                         :
+                                       ...
+```
+>Abb: Transistor-Ausgang
+
 
 ## FAQ
 
@@ -79,7 +167,7 @@ Es gilt DIN IEC 61131-3 für eine normgerechte SPS.
 Meist werden in der Industrie die "großen" Steuerungen für die Automatisierung von Produktionsstraßen verwendet. Da ist der Kaufpreis nicht so entscheidend, aber ob bei Produktionsausfall die Ersatzteile noch in 10 Jahren gibt bzw. schnell verfügbar sind ist nicht gesichert. Hingegen ist im privaten Bereich dies nicht so wichtig, wenn man ein paar Tage bestimmte Dinge manuell bedienen muss. Die LOGO! Kleinsteuerung ist deutlich günstiger
 
 ### LOGO! vs. MCU
-Bei einer LOGO! musst man sich um bestimmte Dinge wenig Gedanken machen. Wenn das Programm auf einen AVR eingebracht ist, dann hat man nur den "nackten" Chip. eine stabile Spannungsversorgung, die Zuordnung der PINs auf die Ein- und Ausgänge, die Pegelanpasusng für die Eingangssignale, passend geschützte Ausgänge, usw. Das alles muss bedacht werden. Technik und Spielerei sind schön, müssen aber zuverlässig, intuitiv und einfacher als "ohne" funktionieren. Eine LOGO! Lösung würde ich daher im Zweifel aus Gründen der Wartbarkeit und Nachvollziehbarkeit einer Controller-Lösung vorziehen.
+Bei einer LOGO! musst man sich um bestimmte Dinge wenig Gedanken machen. Wenn das Programm auf einen AVR eingebracht ist, dann hat man nur den "nackten" Chip. Eine stabile Spannungsversorgung, die Zuordnung der PINs auf die Ein- und Ausgänge, die Pegelanpasusng für die Eingangssignale, passend geschützte Ausgänge, usw. Das alles muss bedacht werden. Technik und Spielerei sind schön, müssen aber zuverlässig, intuitiv und einfacher als "ohne" funktionieren. Eine LOGO! Lösung kann daher im Zweifel aus Gründen der Wartbarkeit und Nachvollziehbarkeit sinnvoller als eine Controller-Lösung sein. 
 
 ### Was macht eine SPS?
 Oberflächlich gesehen nur drei Sachen:
@@ -117,9 +205,12 @@ Die Temperaturanforderungen an eine LOGO! sind nicht so hoch im Vergleich zur Au
 ### Warum keine Programmiersprache wie C?
 Eine LOGO! Kleinsteuerung programmiert man nicht, sondern es wird ein Schaltprogramm geschrieben für eine Art Interpreter. Der Interpreter übernimmt die Arbeit und als Anwender braucht man sich keinerlei Gedanken darüber machen, das irgendwo ein Speicher überläuft oder ein Pointer falsch gesetzt wurde. Das erstellen eines Schaltprogrammes mit LOGO! SoftComfort ist speziell für die Bedürfnisse einer LOGO! erdacht. Man erhält man ein funktionierendes Programm in kürzerer Zeit. Wenn man z.B. nur zwei Eingänge miteinander verknüpfen will, ist die Wahrscheinlichkeit eine Fehler einzubauen, geringer als bei Assembler oder C. 
 
-Auf der anderen Seite kann nichts kompliziertes eingebracht werden, weil es die "Programmierung" nicht zulässt und ein simples Schaltprogramm ist evtl. für den Anwendungsfall zu langsam, weil es über den internen Interpreter läuft. Zum Vergleich, laut Handbuch liegt die max. Schaltfrequenz für die Transistor-Ausgänge bei 10Hz  (was vergleichsweise langsam ist). Auch eigene Funktionsbausteine können bei einer LOGO! (älterer Bauart) nicht selbst erstellt werden. 
+Auf der anderen Seite kann nichts kompliziertes eingebracht werden, weil es die "Programmierung" nicht zulässt und ein simples Schaltprogramm ist evtl. für den Anwendungsfall zu langsam, weil es über den internen Interpreter läuft. Die maximale Schaltfrequenz ist nur von der Zykluszeit des Schaltprogramms abhängig. Laut Handbuch liegt die Schaltfrequenz für die Transistor-Ausgänge bei 10Hz  (was vergleichsweise langsam ist). Auch eigene Funktionsbausteine können bei einer LOGO! (älterer Bauart) nicht selbst erstellt werden. 
 
 ## Quellen
-https://www.mikrocontroller.net/topic/179963
-https://www.mikrocontroller.net/topic/267188
-https://support.industry.siemens.com/tf/ww/de/posts/maximale-schaltfrequenz-der-ausg-nge/51331/?page=0&pageSize=10
+* https://www.mikrocontroller.net/topic/179963
+* https://www.mikrocontroller.net/topic/267188
+* https://support.industry.siemens.com/tf/ww/de/posts/maximale-schaltfrequenz-der-ausg-nge/51331/?page=0&pageSize=10
+* http://www.dse-faq.elektronik-kompendium.de/dse-faq.htm#F.7.10
+* https://startingelectronics.org/projects/small-open-source-PLC/PLC-components/
+* https://www.circuitsonline.net/forum/view/126854
