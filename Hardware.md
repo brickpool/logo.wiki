@@ -1,7 +1,7 @@
-# LOGO! Hardware
+# _LOGO!_ Hardware
 ## Aufbau, Absicherung und Programmierung
 
-Ausgabe Ab
+Ausgabe Ac
 
 Juli 2018
 
@@ -14,8 +14,8 @@ Bauteile
 * 4A SMD-Sicherung OMF-125
 * Woderstand 0 Ohm
 * Kondensator 22nF, 220nF, ...
-* Unidirektionale Suppressordiode PJ1409 FMX
 * Gleichrichter UG18
+* Unidirektionale Suppressordiode PJ1409 FMX
 * Elektrolytkondensator 220uF 35V
 
 Eingangsschutzschaltung:
@@ -51,7 +51,7 @@ _LOGO!_ Variante mit __12/24__ bzw. __24__ in der Typenbezeichnung:
   -->-o---|___|---+------+---|___|--3| 1/6 HEF4050B |2--| MCU
       :    3K6    |      |    270K   |______________|   |____
       :          _|_    .-.                     |8
-      :       C1 ---    | | R2                 ===
+      :       C1 ---    | | 2K2                ===
   ----o M         |     '-'
       :           |      |
       :...       ===    ===
@@ -160,14 +160,13 @@ Der PROFET trennt die Verbindung nach Plus und schaltet durch, wenn der zugehör
 ```
 >Abb: Transistor-Ausgang
 
-
 ## FAQ
 
-### LOGO! vs. S7
-Meist werden in der Industrie die "großen" Steuerungen für die Automatisierung von Produktionsstraßen verwendet. Da ist der Kaufpreis nicht so entscheidend, aber ob bei Produktionsausfall die Ersatzteile noch in 10 Jahren gibt bzw. schnell verfügbar sind ist nicht gesichert. Hingegen ist im privaten Bereich dies nicht so wichtig, wenn man ein paar Tage bestimmte Dinge manuell bedienen muss. Die LOGO! Kleinsteuerung ist deutlich günstiger
+### _LOGO!_ vs. _S7_
+Meist werden in der Industrie die "großen" Steuerungen für die Automatisierung von Produktionsstraßen verwendet. Da ist der Kaufpreis nicht so entscheidend. Dafür erhält man aber auch im Produktionsausfall schnell Ersatzteile bzw. die Versorgung ist noch für bis zu 10 Jahre gesichert. Im privaten Bereich ist dies nicht so wichtig. Da zählt der Preis und auch die Anforderung an Funktion und Verfügbarkeit ist geringer. Eine _LOGO!_ Kleinsteuerung ist deutlich günstiger und wenn man ein paar Tage bestimmte Dinge manuell bedienen muss, geht dies meist auch. 
 
-### LOGO! vs. MCU
-Bei einer LOGO! musst man sich um bestimmte Dinge wenig Gedanken machen. Wenn das Programm auf einen AVR eingebracht ist, dann hat man nur den "nackten" Chip. Eine stabile Spannungsversorgung, die Zuordnung der PINs auf die Ein- und Ausgänge, die Pegelanpasusng für die Eingangssignale, passend geschützte Ausgänge, usw. Das alles muss bedacht werden. Technik und Spielerei sind schön, müssen aber zuverlässig, intuitiv und einfacher als "ohne" funktionieren. Eine LOGO! Lösung kann daher im Zweifel aus Gründen der Wartbarkeit und Nachvollziehbarkeit sinnvoller als eine Controller-Lösung sein. 
+### _LOGO!_ vs. _MCU_
+Wenn das Programm auf einen Microcontroller eingebracht ist, dann hat man nur den "nackten" Chip. Eine stabile Spannungsversorgung, die Zuordnung der PINs auf die Ein- und Ausgänge, die Pegelanpasusng für die Eingangssignale, passend geschützte Ausgänge, usw. Das alles muss bedacht dann zusätzlich werden. Bei einer _LOGO!_ musst man sich um diese Dinge wenig Gedanken machen. Technik und Spielerei sind schön, müssen aber auch im Heimumfeld zuverlässig, intuitiv und einfacher als "ohne" funktionieren. Eine _LOGO!_ Lösung kann daher im Zweifel aus Gründen der Wartbarkeit und Nachvollziehbarkeit sinnvoller als eine Controller-Lösung sein. 
 
 ### Was macht eine SPS?
 Oberflächlich gesehen nur drei Sachen:
@@ -175,7 +174,7 @@ Oberflächlich gesehen nur drei Sachen:
 * Logische Verknüpfungen ausführen
 * Ausgänge schreiben
 
-Aber eine LOGO! Steuerung macht mehr als das reine Abarbeiten des Schaltprogrammes, z.B. Kommunikation mit der Peripherie, Programmänderungen in RUN-Modus verwalten, Diagnose druchführen usw. Es ist ein eigenes Betriebssystem auf der LOGO! vorhanden, welches diese Aufgaben verwaltet. Näher betrachtet gibt es vielfältige Aufgaben, die die eine Steuerung übernimmt: 
+Aber eine _LOGO!_ Steuerung macht mehr als das reine Abarbeiten des Schaltprogrammes, z.B. Kommunikation mit der Peripherie, Programmänderungen in RUN-Modus verwalten, Diagnose druchführen usw. Es ist ein eigenes Betriebssystem auf der _LOGO!_ vorhanden, welches diese Aufgaben verwaltet. Näher betrachtet gibt es vielfältige Aufgaben, die die eine Steuerung übernimmt: 
 * Kommunikation über PG-Schnittstelle
 * Kommunikation mit Erweiterungsmodulen
 * Visualisierung
@@ -184,11 +183,10 @@ Aber eine LOGO! Steuerung macht mehr als das reine Abarbeiten des Schaltprogramm
 * Analogwertverarbeitung
 * ...
 
-Aber ein Wunderwerk der Technik ist die SPS eher nicht. Genauso wie es unzählige Varianten gibt ein Gerät zu bauen, gibt es unzählige Varianten eine "SPS" zu bauen.
-Eine "SPS" ist oft nichts anderes als ein "normales Gerät", dass einige Bits liesst und ausgibt.
-Daher ist jeder halbwegs geeignete Mikrocontroller schnell genug für den Ablauf einer SPS.
+Aber ein Wunderwerk der Technik ist die SPS eher nicht. Genauso wie es unzählige Varianten gibt ein Gerät zu bauen, gibt es unzählige Varianten eine _SPS_ zu bauen.
+Eine _SPS_ ist oft nichts anderes als ein _normales Gerät_, dass einige Bits liesst und ausgibt. Daher ist jeder halbwegs geeignete Mikrocontroller schnell genug für den Ablauf einer _SPS_.
 
-Der Hauptaufwand einer LOGO! liegt nicht in der CPU, sondern in der ordentlichen Entkopplung und Schutz der Aus- und Eingänge. Nicht ohne Grund haben sich SPS im Industrieumfeld durchgesetzt. Auch schon vor 15 Jahren waren einige Unternehmer tätig und wollten eigene Kleinsteuerungen mit Standard-Microcontroller verkaufen. Heute will aber Niemend mehr diese Lösungen haben, denn standardisierte und erprobte Industriegeräte sind gefragt. 
+Der Hauptaufwand einer _LOGO!_ liegt nicht in der CPU, sondern in der ordentlichen Entkopplung und Schutz der Aus- und Eingänge. Nicht ohne Grund haben sich _SPS_ im Industrieumfeld durchgesetzt. Auch schon vor 15 Jahren waren einige Unternehmer tätig und wollten eigene Kleinsteuerungen mit Standard-Microcontroller verkaufen. Heute will aber Niemend mehr diese Lösungen haben, denn standardisierte und erprobte Industriegeräte sind gefragt. 
 
 ### Wieviel Speicher hat die Hardware?
 Die größe des Schaltprogramm ist fest vorgegeben und liegt in einem Flash (bzw. EEPROM). Die variablen Teile eines Schaltprogrammes, die Ein- und Ausgaben, Datenbereiche liegen im RAM. Fällt wirklich einmal der Strom aus, so wird die Vorbesetzung von Datenbereichen aus einem Anlaufverfahren durgeführt. Alle Werte haben erst nach einem Zyklus gültige Werte. 
@@ -200,12 +198,12 @@ Ich weiß zwar nicht, wie es Siemens macht, könnte mir aber vorstellen, dass di
 Wenn es um Fehlererkennung und Behandlung geht, muss man im Betrieb damit rechnen, dass irgend etwas passiert, was nicht zum normalen Ablauf gehört (Kurzschlüsse, Abreißen von Verbrauchern, Verrechnen). Je größer die Gefahr bei Fehlern, desto größer der Schaltungstechnische Aufwand. Für sicherheitsrelevante Funktionen gibt es Normen. Bei [Microchip](http://ww1.microchip.com/downloads/en/AppNotes/01229A.pdf) sind hierzu ein paar der Tests beschrieben. 
 
 ### Wie werden die Anforderungen an Temperatur realisiert?
-Die Temperaturanforderungen an eine LOGO! sind nicht so hoch im Vergleich zur Automobiltechnik -40 .. 85 oder 105 oder 125 Grad. 
+Die Temperaturanforderungen an eine _LOGO!_ sind nicht so hoch wie Vergleichsweise zur Automobiltechnik, die Temperaturbereiche zwischen -40 .. 85 oder 105 oder 125 Grad Celsius kennen. Eigenes hierzu hat aber _Siemens_ die _SIPLUS_ Serie aufgelegt. Bei einem _LOGO! SIPLUS_-Produkt wird eine _LOGO!_ fit gemacht für Temperaturbereiche von -40°C bis +70°C. Hinzu kommt aber auch dass erweiterte Anforderungen an Luftfeuchtigkeit (bis zu 100% RH), mechanische Belastung (wie z.B. Sand und Staub oder Salznebel) oder auch Einsatzorte (Aufstellhöhen bis zu 5000m) dabei umgesetzt werden. 
 
-### Warum keine Programmiersprache wie C?
-Eine LOGO! Kleinsteuerung programmiert man nicht, sondern es wird ein Schaltprogramm geschrieben für eine Art Interpreter. Der Interpreter übernimmt die Arbeit und als Anwender braucht man sich keinerlei Gedanken darüber machen, das irgendwo ein Speicher überläuft oder ein Pointer falsch gesetzt wurde. Das erstellen eines Schaltprogrammes mit LOGO! SoftComfort ist speziell für die Bedürfnisse einer LOGO! erdacht. Man erhält man ein funktionierendes Programm in kürzerer Zeit. Wenn man z.B. nur zwei Eingänge miteinander verknüpfen will, ist die Wahrscheinlichkeit eine Fehler einzubauen, geringer als bei Assembler oder C. 
+### Warum keine Programmiersprache wie _C_?
+Eine _LOGO!_ Kleinsteuerung programmiert man nicht, sondern es wird ein Schaltprogramm geschrieben für eine Art Interpreter. Der Interpreter übernimmt die Arbeit und als Anwender braucht man sich keinerlei Gedanken darüber machen, das irgendwo ein Speicher überläuft oder ein Pointer falsch gesetzt wurde. Das erstellen eines Schaltprogrammes mit _LOGO!_ SoftComfort ist speziell für die Bedürfnisse einer _LOGO!_ erdacht. Man erhält man ein funktionierendes Programm in kürzerer Zeit. Wenn man z.B. nur zwei Eingänge miteinander verknüpfen will, ist die Wahrscheinlichkeit eine Fehler einzubauen, geringer als bei Assembler oder _C_. 
 
-Auf der anderen Seite kann nichts kompliziertes eingebracht werden, weil es die "Programmierung" nicht zulässt und ein simples Schaltprogramm ist evtl. für den Anwendungsfall zu langsam, weil es über den internen Interpreter läuft. Die maximale Schaltfrequenz ist nur von der Zykluszeit des Schaltprogramms abhängig. Laut Handbuch liegt die Schaltfrequenz für die Transistor-Ausgänge bei 10Hz  (was vergleichsweise langsam ist). Auch eigene Funktionsbausteine können bei einer LOGO! (älterer Bauart) nicht selbst erstellt werden. 
+Auf der anderen Seite kann nichts kompliziertes eingebracht werden, weil es die _Programmierung_ nicht zulässt und ein simples Schaltprogramm ist evtl. für den Anwendungsfall zu langsam, weil es über den internen Interpreter läuft. Die maximale Schaltfrequenz ist nur von der Zykluszeit des Schaltprogramms abhängig. Laut Handbuch liegt die Schaltfrequenz für die Transistor-Ausgänge bei 10Hz (was vergleichsweise langsam ist). Auch eigene Funktionsbausteine können bei einer _LOGO!_ (älterer Bauart) nicht selbst erstellt werden. 
 
 ## Quellen
 * https://www.mikrocontroller.net/topic/179963
@@ -214,3 +212,4 @@ Auf der anderen Seite kann nichts kompliziertes eingebracht werden, weil es die 
 * http://www.dse-faq.elektronik-kompendium.de/dse-faq.htm#F.7.10
 * https://startingelectronics.org/projects/small-open-source-PLC/PLC-components/
 * https://www.circuitsonline.net/forum/view/126854
+* https://www.sps-forum.de/simatic/67846-erweiterungsmodul-logo-dm8-12-24r-2.html
