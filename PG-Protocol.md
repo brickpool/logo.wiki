@@ -1,8 +1,8 @@
 # LOGO! PG Protocol Reference Guide
 
-Rev. Bx
+Rev. By
 
-Mai 2018
+August 2018
 
 ## Preface
 This guide is written for persons who will communicate with a Siemens (TM) _LOGO!_ __0BA4__, __0BA5__ or __0BA6__ using the PG Interface. The PG Interface used an undocumented protocol for program loading, diagnostics, etc. which is referred to here as PG protocol. This guide describes how messages are constructed, and how transactions take place by using the PG protocol. 
@@ -735,9 +735,10 @@ Send to _LOGO!_ a _Connection Request_ `21`:
 controller | command | request | response | description
 --- | --- | --- | --- | ---
 0BA4 | Connection Request | `21` | _n/a_ | no Response
-0BA5.Standard | Connection Request | `21` | `15` `05` | Exception Response `05`
+0BA5 | Connection Request | `21` | `15` `05` | Exception Response `05`
 0BA6.Standard | Connection Request | `21` | `06` `03` `21` `43` | Confirmation Response `43`
 0BA6.ES3 | Connection Request | `21` | `06` `03` `21` `44` | Confirmation Response `44`
+0BA6.ES10 | Connection Request | `21` | `06` `03` `21` `45` | Confirmation Response `45`
 >Figure Example _Connection Request_
 
 ## Restart `22`
