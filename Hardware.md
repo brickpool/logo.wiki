@@ -3,7 +3,7 @@
 
 Ausgabe Ac
 
-Juli 2018
+August 2018
 
 ## Normen
 Es gilt DIN IEC 61131-3 für eine normgerechte SPS.
