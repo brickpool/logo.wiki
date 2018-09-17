@@ -2,6 +2,7 @@
 * [Undocumented 0BA5 (de)](0BA5-Dekodierung)
 * Reference Guides (en|de)
   * [PG Protocol (en)](PG-Protocol)
-  * [TD Protokoll (de)](TD-Dekodierung)
+  * TD Protokoll (de)(withdrawn document)
 * [DTE Interface (en)](DTE-Interface)
 * [Hardware (de)](Hardware)
+* [IoT LOGO! Gateway (de)](ESP8266)
