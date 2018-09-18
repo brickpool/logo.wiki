@@ -3,6 +3,6 @@
 * Reference Guides (en|de)
   * [PG Protocol (en)](PG-Protocol)
   * TD Protokoll (de)(withdrawn document)
-* [DTE Interface (en)](DTE-Interface)
-* [Hardware (de)](Hardware)
-* [IoT LOGO! Gateway (de)](ESP8266)
+* Miscellaneous
+  * [DTE Interface (en)](DTE-Interface)
+  * [IoT LOGO! Gateway (de)](ESP8266)
