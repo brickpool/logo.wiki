@@ -1,7 +1,7 @@
 # Undocumented LOGO! __0BA5__
 ## Aufbau, Funktionsweise und Programmierung
 
-Ausgabe Au
+Ausgabe Av
 
 September 2018
 
@@ -255,7 +255,7 @@ Echtzeituhr           | N     | R/W
 Blocksignalzustand    | R     | N
 Digitaleingänge _I_   | R     | N
 Digitalausgänge _Q_   | R     | N
-Digitale Merker_ M_   | R     | N
+Digitale Merker _M_   | R     | N
 Cursor _C_            | R     | N
 Schiebregisterbits _S_| R     | N
 Analoge Eingänge _AI_ | R     | N
@@ -282,7 +282,7 @@ Das Bussystem kann unterteilt werden in ein Rückwandbus und Peripheriebus. Der 
               :
               v
  .-------------------------.
- |  O   O   O   O   O   O  |
+ |  o   o   o   o   o   o  |
  '-------------------------'
   GND SCK MOSI MISO VCC GND
     6   5   4   3   2   1
@@ -1804,7 +1804,7 @@ I1 | I2 | Q
 >Tab: Wahrheitstabelle 
 
 ### <a name="GF07"></a>AND mit Flankensteuerung
-Der Ausgang Q nimmt nur dann den Signalzustand `1` an, wenn alle Eingänge _I_ den Signalzustand `1` haben und im vorherigen Zyklus mindestens ein Eingang _I_ den Signalzustand `0` hatte. Der Ausgang _Q_ bleibt für genau einen Zyklus auf `1`. Bevor der Ausgang _Q_ erneut den Signalustand `1` annehmen kann muss für mindestens einen Zyklus eine `0` anstehen. 
+Der Ausgang _Q_ nimmt nur dann den Signalzustand `1` an, wenn alle Eingänge _I_ den Signalzustand `1` haben und im vorherigen Zyklus mindestens ein Eingang _I_ den Signalzustand `0` hatte. Der Ausgang _Q_ bleibt für genau einen Zyklus auf `1`. Bevor der Ausgang _Q_ erneut den Signalustand `1` annehmen kann muss für mindestens einen Zyklus eine `0` anstehen. 
 
 ```
     .---.
@@ -1829,7 +1829,7 @@ Zyklus : 1 : 2 : 3 : 4 : 5 : 6 : 7 : 8 : 9 : 10:
 Abb: Zeitdiagramm UND mit Flankensteuerung
 
 ### <a name="GF08"></a>NAND mit Flankensteuerung
-Der Ausgang Q nimmt nur dann den Signalzustand `1` an, wenn mindestens ein Eingang _I_ den Signalzustand `0` hat und im vorherigen Zyklus alle Eingänge _I_ den Signalzustand `1` hatten. Der Ausgang _Q_ bleibt für genau einen Zyklus auf `1`. Bevor der Ausgang _Q_ erneut den Signalustand `1` annehmen kann muss für mindestens einen Zyklus eine `0` anstehen. 
+Der Ausgang _Q_ nimmt nur dann den Signalzustand `1` an, wenn mindestens ein Eingang _I_ den Signalzustand `0` hat und im vorherigen Zyklus alle Eingänge _I_ den Signalzustand `1` hatten. Der Ausgang _Q_ bleibt für genau einen Zyklus auf `1`. Bevor der Ausgang _Q_ erneut den Signalustand `1` annehmen kann muss für mindestens einen Zyklus eine `0` anstehen. 
 
 ```
     .---.
@@ -2383,7 +2383,7 @@ Der Zähler erfasst binäre Impulse am Eingang _Cnt_ und zählt den internen Zä
 ![alt text][Vor-Rueckwaertszaehler]
 >Abb: Dialog _Vor-/Rückwärtszähler_
 
-Mit dem Rücksetzeingang _R_ kann der internen Zählwert _Cv_ auf 0 zurückgestellt werden. Solange _R_ gleich `1` ist, ist auch der Ausgang Q auf `0` zurückgesetzt. 
+Mit dem Rücksetzeingang _R_ kann der internen Zählwert _Cv_ auf 0 zurückgestellt werden. Solange _R_ gleich `1` ist, ist auch der Ausgang _Q_ auf `0` zurückgesetzt. 
 
 Die Flags für Remanenz und Parameterschutz sowie die Beschaltung der Eingänge _R_, _Cnt_ und _Dir_ und der Parameter  _On_ und _Off_ werden im Mode _STOP_ abgefragt. Der Signalzustand am Ausgang _Q_ und der interne Zählerwert _Cv_ ist im Mode _RUN_ abfragbar. 
 
@@ -2534,7 +2534,7 @@ Par:
 ```
 
 ## <a name="SF2F"></a>Ein-/Ausschaltverzögerung
-Mit der Funktion _Ein-/Ausschaltverzögerung_  wird das Setzen sowie das Zurücksetzen des Ausgangs Q um die programmierte Zeitdauer _TH_ bzw. _TL_ verzögert. Die Einschaltverzögerung wird gestartet, wenn das Eingangssignal an _Trg_ von `0` auf `1` wechselt (positive Signalflanke). Mit dem Start läuft die programmierte Zeitdauer TH ab. Wenn die Zeitdauer (Ta > TH) abgelaufen ist, liefert der Ausgang Q den Signalzustand `1`.
+Mit der Funktion _Ein-/Ausschaltverzögerung_  wird das Setzen sowie das Zurücksetzen des Ausgangs _Q_ um die programmierte Zeitdauer _TH_ bzw. _TL_ verzögert. Die Einschaltverzögerung wird gestartet, wenn das Eingangssignal an _Trg_ von `0` auf `1` wechselt (positive Signalflanke). Mit dem Start läuft die programmierte Zeitdauer _TH_ ab. Wenn die Zeitdauer (Ta > TH) abgelaufen ist, liefert der Ausgang _Q_ den Signalzustand `1`.
 
 Wenn der Signalzustand am Eingang _Trg_ wieder auf `0` wechselt (negative Signalflanke), läuft die parametrierte Zeitdauer _TL_ ab. Der Ausgang _Q_ bleibt gesetzt, solange die Zeitdauer _Ta_ läuft. Nach dem Ablauf der Zeitdauer _TL_ (Ta > TL) wird der Ausgang _Q_ zurückgesetzt. 
 
@@ -2665,7 +2665,7 @@ Die Funktion liest den Analogwert des Signals ein, das an dem Analogeingang _Ax_
 RAM/Rem/Online: 16/-/?
 
 ## <a name="SF39"></a>Analogwertüberwachung
-Mit steigender Flanke (wechsel von `0` nach `1`) am Eingang _En_ wird der Wert am analogen Eingang _Ax_ gespeichert (_Aen_). Der Ausgang _Q_ auf wird auf `1` gesetzt, sobald der Analogwert am Eingang _Ax_ den gespeicherten Analogvergleichswert _Aen_ zuzüglich eines parametrierbaren Differenzwerts unter- oder überschreitet. 
+Mit steigender Flanke (wechsel von `0` nach `1`) am Eingang _En_ wird der Wert am analogen Eingang _Ax_ gespeichert (_Aen_). Der Ausgang _Q_ wird auf `1` gesetzt, sobald der Analogwert am Eingang _Ax_ den gespeicherten Analogvergleichswert _Aen_ zuzüglich eines parametrierbaren Differenzwerts unter- oder überschreitet. 
 
 RAM/Rem/Online: 20/-/?
 
@@ -2749,7 +2749,6 @@ recv< 00 00 00 00 00 00 00 00
 
 AI7-> AM6-> AQ2 / AI2-> AM6-> AQ2
 
-0522
 ```
 00 74 / 00 00
 ```
@@ -2886,7 +2885,7 @@ Dieses Handbuch beschreibt ausschließlich das _LOGO!_ Gerät in der Version __0
 - Offene Klemme: 16
 - max. Tiefe des Programmpfads: 58
 
-Alle LOGO! haben 8 digitale Eingänge und 4 digitale Ausgänge. Bei den Gleichspannungversionen können bis zu 4 der Eingänge als 0..10V Analgeingang verwendet werden. Alles weitere wird über Erweiterungsmodule realisiert.
+Alle _LOGO!_ haben 8 digitale Eingänge _I_ und 4 digitale Ausgänge _Q_. Bei den Gleichspannungsversionen können bis zu 4 der Eingänge als 0..10V Analogeingang _AI_ verwendet werden. Alles weitere wird über Erweiterungsmodule realisiert. 
 
 Übersicht der Bestellnummern der __0BA5__ Hardware:
 
@@ -3003,12 +3002,16 @@ Pure     | _LOGO!_ 230 RCo      | 6ED1 052-2FB00-0BA5 | 6AG1 052-2FB00-0BA5/2BY5
 ## <a name="FAQ"></a>FAQ
 
 ### _LOGO!_ vs. _S7_
-Meist werden in der Industrie die "großen" Steuerungen für die Automatisierung von Produktionsstraßen verwendet. Da ist der Kaufpreis nicht so entscheidend. Dafür erhält man aber auch im Produktionsausfall schnell Ersatzteile bzw. die Versorgung ist noch für bis zu 10 Jahre gesichert. Im privaten Bereich ist dies nicht so wichtig. Da zählt der Preis und auch die Anforderung an Funktion und Verfügbarkeit ist geringer. Eine _LOGO!_ Kleinsteuerung ist deutlich günstiger und wenn man ein paar Tage bestimmte Dinge manuell bedienen muss, geht dies meist auch. 
+Meist werden in der Industrie die _großen_ Steuerungen für die Automatisierung von Produktionsstrassen verwendet. Da ist der Kaufpreis nicht so entscheidend. Dafür erhält man aber auch im Produktionsausfall schnell Ersatzteile bzw. die Versorgung ist noch für bis zu 10 Jahre gesichert.
+
+Im privaten Bereich ist dies nicht so wichtig. Da zählt der Preis und die Anforderung an Funktion und Verfügbarkeit ist meist geringer. Eine _LOGO!_ Kleinsteuerung ist deutlich günstiger und wenn man bei Ausfall ein paar Tage bestimmte Dinge manuell bedienen muss, geht dies meist auch. 
 
 ### _LOGO!_ vs. _MCU_
-Wenn das Programm auf einen Microcontroller eingebracht ist, dann hat man nur den "nackten" Chip. Eine stabile Spannungsversorgung, die Zuordnung der PINs auf die Ein- und Ausgänge, die Pegelanpasusng für die Eingangssignale, passend geschützte Ausgänge, usw. Das alles muss bedacht dann zusätzlich werden. Bei einer _LOGO!_ musst man sich um diese Dinge wenig Gedanken machen. Technik und Spielerei sind schön, müssen aber auch im Heimumfeld zuverlässig, intuitiv und einfacher als "ohne" funktionieren. Eine _LOGO!_ Lösung kann daher im Zweifel aus Gründen der Wartbarkeit und Nachvollziehbarkeit sinnvoller als eine Controller-Lösung sein. 
+Wenn das Programm auf einen Microcontroller eingebracht ist, dann hat man nur den "nackten" Chip. Eine stabile Spannungsversorgung, die Zuordnung der PINs auf die Ein- und Ausgänge, die Pegelanpasusng für die Eingangssignale, passend geschützte Ausgänge, usw muss zusätzlich bedacht werden.
 
-### Was macht eine SPS?
+Bei einer _LOGO!_ Kleinsterung musst man sich um diese Dinge wenig Gedanken machen. Technik und _spielerei_ sind schön, müssen aber auch im Heimumfeld zuverlässig, intuitiv und einfacher als _ohne_ funktionieren. Eine Lösung mittels _LOGO!_ kann daher im Zweifel aus Gründen der Wartbarkeit und Nachvollziehbarkeit sinnvoller als eine Controller-Lösung sein. 
+
+### Was macht eine _LOGO!_ Kleinsteuertnug?
 Oberflächlich gesehen nur drei Sachen:
 * Eingänge lesen
 * Logische Verknüpfungen ausführen
@@ -3023,26 +3026,26 @@ Aber eine _LOGO!_ Steuerung macht mehr als das reine Abarbeiten des Schaltprogra
 * Analogwertverarbeitung
 * ...
 
-Aber ein Wunderwerk der Technik ist die SPS eher nicht. Genauso wie es unzählige Varianten gibt ein Gerät zu bauen, gibt es unzählige Varianten eine _SPS_ zu bauen. Eine _SPS_ ist oft nichts anderes als ein _normales Gerät_, dass einige Bits liesst und ausgibt. Daher ist jeder halbwegs geeignete Mikrocontroller schnell genug für den Ablauf einer _SPS_.
+Aber ein Wunderwerk der Technik ist die _LOGO!_ Kleinsteuerung eher nicht. Genauso wie es unzählige Varianten gibt ein Gerät zu bauen, gibt es unzählige Varianten eine vernünftige _SPS_ zu bauen. Eine _LOGO!_ Kleinsteuerung ist jedoch nichts anderes als ein _normales Gerät_, dass einige Bits liesst und ausgibt. Daher ist jeder halbwegs geeignete Mikrocontroller schnell genug für den Ablauf eines Schaltprogramms.
 
 Der Hauptaufwand einer _LOGO!_ liegt nicht in der CPU, sondern in der ordentlichen Entkopplung und Schutz der Aus- und Eingänge. Nicht ohne Grund haben sich _SPS_ im Industrieumfeld durchgesetzt. Auch schon vor 15 Jahren waren einige Unternehmer tätig und wollten eigene Kleinsteuerungen mit Standard-Microcontroller verkaufen. Heute will aber Niemend mehr diese Lösungen haben, denn standardisierte und erprobte Industriegeräte sind gefragt. 
 
-### Wieviel Speicher hat die Hardware?
+### Wieviel Speicher hat die Hardware? 
 Die größe des Schaltprogramm ist fest vorgegeben und liegt in einem Flash (bzw. EEPROM). Die variablen Teile eines Schaltprogrammes, die Ein- und Ausgaben, Datenbereiche liegen im RAM. Fällt wirklich einmal der Strom aus, so wird die Vorbesetzung von Datenbereichen aus einem Anlaufverfahren durgeführt. Alle Werte haben erst nach einem Zyklus gültige Werte. 
 
-### Wie wird der Remanente Speicher realisiert?
-Ich weiß zwar nicht, wie es Siemens macht, könnte mir aber vorstellen, dass die Daten im Betrieb im RAM liegen (somit wäre das Flash vor den vielen Schreibzyklen geschützt). Im falle eines Stromausfalls werden die Daten ins Flasch kopiert (Die Spannungsversorgung der am Kopiervorgang beteiligten Koponenten wird dabei beispielsweise durch ein paar Kondensatoren aufrechterhalten). 
+### Wie wird der Remanente Speicher realisiert? 
+Ich weiß zwar nicht, wie es Siemens macht, könnte mir aber vorstellen, dass die Daten im Betrieb im RAM liegen (somit wäre das Flash vor den vielen Schreibzyklen geschützt). Im Falle eines Stromausfalls werden die Daten ins Flash kopiert, wobei die Spannungsversorgung der am Kopiervorgang beteiligten Koponenten beispielsweise durch ein paar Kondensatoren aufrechterhalten wird. 
 
 ### Wie wird die Ausfallssicherheit bei industrieller Elektronik realisiert?
 Wenn es um Fehlererkennung und Behandlung geht, muss man im Betrieb damit rechnen, dass irgend etwas passiert, was nicht zum normalen Ablauf gehört (Kurzschlüsse, Abreißen von Verbrauchern, Verrechnen). Je größer die Gefahr bei Fehlern, desto größer der Schaltungstechnische Aufwand. Für sicherheitsrelevante Funktionen gibt es Normen. Bei [Microchip](http://ww1.microchip.com/downloads/en/AppNotes/01229A.pdf) sind hierzu ein paar der Tests beschrieben. 
 
-### Wie werden die Anforderungen an Temperatur realisiert?
+### Wie werden die Anforderungen an Temperatur realisiert? 
 Die Temperaturanforderungen an eine _LOGO!_ sind nicht so hoch wie Vergleichsweise zur Automobiltechnik, die Temperaturbereiche zwischen -40 .. 85 oder 105 oder 125 Grad Celsius kennen. Eigenes hierzu hat aber _Siemens_ die _SIPLUS_ Serie aufgelegt. Bei einem _LOGO! SIPLUS_-Produkt wird eine _LOGO!_ fit gemacht für Temperaturbereiche von -40°C bis +70°C. Hinzu kommt aber auch dass erweiterte Anforderungen an Luftfeuchtigkeit (bis zu 100% RH), mechanische Belastung (wie z.B. Sand und Staub oder Salznebel) oder auch Einsatzorte (Aufstellhöhen bis zu 5000m) dabei umgesetzt werden. 
 
-### Warum keine Programmiersprache wie _C_?
-Eine _LOGO!_ Kleinsteuerung programmiert man nicht, sondern es wird ein Schaltprogramm geschrieben für eine Art Interpreter. Der Interpreter übernimmt die Arbeit und als Anwender braucht man sich keinerlei Gedanken darüber machen, das irgendwo ein Speicher überläuft oder ein Pointer falsch gesetzt wurde. Das erstellen eines Schaltprogrammes mit _LOGO!_ SoftComfort ist speziell für die Bedürfnisse einer _LOGO!_ erdacht. Man erhält man ein funktionierendes Programm in kürzerer Zeit. Wenn man z.B. nur zwei Eingänge miteinander verknüpfen will, ist die Wahrscheinlichkeit eine Fehler einzubauen, geringer als bei Assembler oder _C_. 
+### Warum keine Programmiersprache wie _C_? 
+Eine _LOGO!_ Kleinsteuerung programmiert man nicht, sondern es wird ein Schaltprogramm geschrieben für eine Art Interpreter. Der Interpreter übernimmt die Arbeit und als Anwender braucht man sich keinerlei Gedanken darüber machen, das irgendwo ein Speicher überläuft oder ein _Pointer_ falsch gesetzt wurde. Das erstellen eines Schaltprogrammes mit _LOGO!_ SoftComfort ist speziell für die Bedürfnisse einer _LOGO!_ erdacht. Man erhält ein funktionierendes Programm in kürzerer Zeit. Wenn man z.B. nur zwei Eingänge miteinander verknüpfen will, ist die Wahrscheinlichkeit einen Fehler einzubauen, geringer als bei _Assembler_ oder _C_. 
 
-Auf der anderen Seite kann nichts kompliziertes eingebracht werden, weil es die _Programmierung_ nicht zulässt und ein simples Schaltprogramm ist evtl. für den Anwendungsfall zu langsam, weil es über den internen Interpreter läuft. Die maximale Schaltfrequenz ist nur von der Zykluszeit des Schaltprogramms abhängig. Laut Handbuch liegt die Schaltfrequenz für die Transistor-Ausgänge bei 10Hz (was vergleichsweise langsam ist). Auch eigene Funktionsbausteine können bei einer _LOGO!_ (älterer Bauart) nicht selbst erstellt werden. 
+Auf der anderen Seite kann nichts kompliziertes eingebracht werden, weil es die _Programmierung_ nicht zulässt und ein simples Schaltprogramm ist evtl. für den Anwendungsfall zu langsam, weil es über den internen Interpreter läuft. Die maximale Schaltfrequenz ist von der Zykluszeit des Schaltprogramms abhängig und die liegt laut Handbuch für die Transistor-Ausgänge bei 10Hz (was vergleichsweise langsam ist). Auch eigene Funktionsbausteine können bei einer _LOGO!_ der Bauart __0BA5__ nicht selbst erstellt werden. 
 
 ### FAQ-Quellen
 * https://www.mikrocontroller.net/topic/179963
