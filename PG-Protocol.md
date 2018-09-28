@@ -1,6 +1,6 @@
 # LOGO! PG Protocol Reference Guide
 
-Rev. C
+Rev. Ca
 
 September 2018
 
@@ -306,7 +306,7 @@ The query message specifies the Byte reference to be writing. The data are addre
 
 Command | Address | Data
 --- | --- | ---
-1 byte | 2 bytes | 1 byte
+1 byte | 2 or 4 bytes | 1 byte
 Data Code | 16/32bit Address | Data Byte
 >Figure _Write Byte_ Query Message
 
@@ -343,7 +343,7 @@ The query message reads a Byte value from the specified address and send it as a
 
 Command | Address
 --- | ---
-1 byte | 2 bytes
+1 byte | 2 or 4 bytes
 Data Code | 16/32bit Address
 >Figure _Read Byte_ Query Message
 
@@ -389,7 +389,7 @@ Data Code | 16/32bit Address | Number of bytes | Data Content | CheckSum8 XOR
 >Figure _Write Block_ Query Message
 
 ### Response
-The write block query can have a very large data part. To prevent an timeout, _LOGO!_ sends two replies to the DTE: first one will be sent immediately from the _LOGO!_ to the _DTE_ after the command code `04` has been received and the second one after the data contents have been written. 
+The write block query can have a very large data part. To prevent an timeout, _LOGO!_ sends two replies to the _DTE_: first one will be sent immediately from the _LOGO!_ to the _DTE_ after the command code `04` has been received and the second one after the data contents have been written. 
 
 The normal response is an confirmation of the query, returned after the data contents have been written.
 
@@ -907,14 +907,14 @@ Send to _LOGO!_ a _Connection Request_ `21`:
 
 controller | command | request | response | description
 --- | --- | --- | --- | ---
-0BA4 | Connection Request | `21` | _n/a_ | no Response
-0BA5 | Connection Request | `21` | `15` `05` | Exception Response `05`
+0BA4 | Connection Request | `21` | `15` `05` | Exception Response `05`
+0BA5 | Connection Request | `21` | _n/a_ | no Response
 0BA6.Standard | Connection Request | `21` | `06` `03` `21` `43` | Confirmation Response `43`
 0BA6.ES3 | Connection Request | `21` | `06` `03` `21` `44` | Confirmation Response `44`
 0BA6.ES10 | Connection Request | `21` | `06` `03` `21` `45` | Confirmation Response `45`
 >Figure Example _Connection Request_
 
-Following are the phase diagrams for establishing the connection for the different LOGO generations
+Following are the phase diagrams for establishing the connection for the different _LOGO!_ generations
 ```
    DTE              DCE
 :       :        :       :
@@ -953,7 +953,7 @@ Following are the phase diagrams for establishing the connection for the differe
 : .. .. :        +-------+
 :       :        :       :
 ```
->Figure Negotiation Phase __0BA5__
+>Figure Negotiation Phase __0BA4__
 
 ```
    DTE              DCE
@@ -962,7 +962,7 @@ Following are the phase diagrams for establishing the connection for the differe
 |  (1)  |--(21)->:       : Connection Request
 +-------+        : .. .. :
 :       :        :       :
-:       :        :       : -Timeout-
+:       :        :       : -Timeout 1s-
 :       :        :       :
 +-------+        : .. .. :
 |  (2)  |--(02)->:       : Read Byte
@@ -978,7 +978,7 @@ Following are the phase diagrams for establishing the connection for the differe
 : .. .. :        +-------+
 :       :        :       :
 ```
->Figure Negotiation Phase __0BA4__
+>Figure Negotiation Phase __0BA5__
 
 ## Restart `22`
 In the case of a _LOGO!_ device __0BA6__, the execution of further commands is no longer possible after an error (for example, unauthorized memory access; exception code `03`). Additional commands are always answered with an exception code (e.g. _DEVICE TIMEOUT_ `02` or _ILLEGAL ACCESS_ `03`) by the LOGO device. To restart the communication (after an exception response), the _Restart_ command `21` is used.
