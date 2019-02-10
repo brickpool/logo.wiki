@@ -304,7 +304,7 @@ Es gilt DIN IEC 61131-3 für eine normgerechte SPS.
 
 Bauteile
 * 4A SMD-Sicherung OMF-125
-* Woderstand 0 Ohm
+* Widerstand 0 Ohm
 * Kondensator 22nF, 220nF, ...
 * Gleichrichter UG18
 * Unidirektionale Suppressordiode PJ1409 FMX
@@ -414,7 +414,7 @@ __Hinweis:__ Beim Einschalten der _LOGO!_ Variante mit _Transistorausgang_ wird 
 
 Bauteile
 * 4A SMD-Sicherung OMF-125
-* SMD PROFET ITS 4140N
+* SMD PROFET [ITS 4140N](http://www.mikrocontroller.net/attachment/283715/ITS4140.pdf)
 * Schottky Diode / Gleichrichter PJ1539 SK34
 * Kondensator 10nF, ...
 
@@ -3007,17 +3007,17 @@ Meist werden in der Industrie die _großen_ Steuerungen für die Automatisierung
 Im privaten Bereich ist dies nicht so wichtig. Da zählt der Preis und die Anforderung an Funktion und Verfügbarkeit ist meist geringer. Eine _LOGO!_ Kleinsteuerung ist deutlich günstiger und wenn man bei Ausfall ein paar Tage bestimmte Dinge manuell bedienen muss, geht dies meist auch. 
 
 ### _LOGO!_ vs. _MCU_
-Wenn das Programm auf einen Microcontroller eingebracht ist, dann hat man nur den "nackten" Chip. Eine stabile Spannungsversorgung, die Zuordnung der PINs auf die Ein- und Ausgänge, die Pegelanpasusng für die Eingangssignale, passend geschützte Ausgänge, usw muss zusätzlich bedacht werden.
+Wenn das Programm auf einen Microcontroller eingebracht ist, dann hat man nur den "nackten" Chip. Eine stabile Spannungsversorgung, die Zuordnung der PINs auf die Ein- und Ausgänge, die Pegelanpasusng für die Eingangssignale, passend geschützte Ausgänge, usw. müssen zusätzlich bedacht werden.
 
-Bei einer _LOGO!_ Kleinsterung musst man sich um diese Dinge wenig Gedanken machen. Technik und _spielerei_ sind schön, müssen aber auch im Heimumfeld zuverlässig, intuitiv und einfacher als _ohne_ funktionieren. Eine Lösung mittels _LOGO!_ kann daher im Zweifel aus Gründen der Wartbarkeit und Nachvollziehbarkeit sinnvoller als eine Controller-Lösung sein. 
+Bei einer _LOGO!_ Kleinsterung muss man sich um diese Dinge wenig Gedanken machen. Technik und _spielerei_ sind schön, müssen aber auch im Heimumfeld zuverlässig, intuitiv und einfacher als _ohne_ funktionieren. Eine Lösung mittels _LOGO!_ kann daher im Zweifel aus Gründen der Wartbarkeit und Nachvollziehbarkeit sinnvoller als eine Controller-Lösung sein. 
 
-### Was macht eine _LOGO!_ Kleinsteuertnug?
+### Was macht eine _LOGO!_ Kleinsteuerung?
 Oberflächlich gesehen nur drei Sachen:
 * Eingänge lesen
 * Logische Verknüpfungen ausführen
 * Ausgänge schreiben
 
-Aber eine _LOGO!_ Steuerung macht mehr als das reine Abarbeiten des Schaltprogrammes, z.B. Kommunikation mit der Peripherie, Programmänderungen in RUN-Modus verwalten, Diagnose druchführen usw. Es ist ein eigenes Betriebssystem auf der _LOGO!_ vorhanden, welches diese Aufgaben verwaltet. Näher betrachtet gibt es vielfältige Aufgaben, die die eine Steuerung übernimmt: 
+Aber eine _LOGO!_ Steuerung macht mehr als das reine Abarbeiten des Schaltprogrammes, z.B. Kommunikation mit der Peripherie, Programmänderungen in RUN-Modus verwalten, Diagnose druchführen usw. Es ist ein eigenes Betriebssystem auf der _LOGO!_ vorhanden, welches diese Aufgaben verwaltet. Näher betrachtet gibt es vielfältige Aufgaben, die die Steuerung übernimmt:
 * Kommunikation über PG-Schnittstelle
 * Kommunikation mit Erweiterungsmodulen
 * Visualisierung
@@ -3026,9 +3026,9 @@ Aber eine _LOGO!_ Steuerung macht mehr als das reine Abarbeiten des Schaltprogra
 * Analogwertverarbeitung
 * ...
 
-Aber ein Wunderwerk der Technik ist die _LOGO!_ Kleinsteuerung eher nicht. Genauso wie es unzählige Varianten gibt ein Gerät zu bauen, gibt es unzählige Varianten eine vernünftige _SPS_ zu bauen. Eine _LOGO!_ Kleinsteuerung ist jedoch nichts anderes als ein _normales Gerät_, dass einige Bits liesst und ausgibt. Daher ist jeder halbwegs geeignete Mikrocontroller schnell genug für den Ablauf eines Schaltprogramms.
+Aber ein Wunderwerk der Technik ist die _LOGO!_ Kleinsteuerung eher nicht. Genauso wie es unzählige Varianten gibt ein Gerät zu bauen, gibt es unzählige Varianten eine vernünftige _SPS_ zu bauen. Eine _LOGO!_ Kleinsteuerung ist nichts anderes als ein _normales Gerät_, dass einige Bits liest und ausgibt. Daher ist jeder halbwegs geeignete Mikrocontroller schnell genug für den Ablauf eines Schaltprogramms.
 
-Der Hauptaufwand einer _LOGO!_ liegt nicht in der CPU, sondern in der ordentlichen Entkopplung und Schutz der Aus- und Eingänge. Nicht ohne Grund haben sich _SPS_ im Industrieumfeld durchgesetzt. Auch schon vor 15 Jahren waren einige Unternehmer tätig und wollten eigene Kleinsteuerungen mit Standard-Microcontroller verkaufen. Heute will aber Niemend mehr diese Lösungen haben, denn standardisierte und erprobte Industriegeräte sind gefragt. 
+Der Hauptaufwand einer _LOGO!_ liegt nicht in der CPU, sondern in der ordentlichen Entkopplung und Schutz der Aus- und Eingänge. Nicht ohne Grund haben sich _SPS_-Systeme im Industrieumfeld durchgesetzt. Auch schon vor 15 Jahren waren einige Unternehmer tätig und wollten eigene Kleinsteuerungen mit Standard-Microcontroller verkaufen. Heute will aber Niemend mehr diese Lösungen haben, denn standardisierte und erprobte Industriegeräte sind gefragt. 
 
 ### Wieviel Speicher hat die Hardware? 
 Die größe des Schaltprogramm ist fest vorgegeben und liegt in einem Flash (bzw. EEPROM). Die variablen Teile eines Schaltprogrammes, die Ein- und Ausgaben, Datenbereiche liegen im RAM. Fällt wirklich einmal der Strom aus, so wird die Vorbesetzung von Datenbereichen aus einem Anlaufverfahren durgeführt. Alle Werte haben erst nach einem Zyklus gültige Werte. 
