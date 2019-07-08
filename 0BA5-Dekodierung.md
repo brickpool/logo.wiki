@@ -1,9 +1,9 @@
 # Undocumented LOGO! __0BA5__
 ## Aufbau, Funktionsweise und Programmierung
 
-Ausgabe Av
+Ausgabe Aw
 
-September 2018
+Juli 2019
 
 ## Vorwort
 Dieses Handbuch beschreibt die Interna einer _LOGO!_ Kleinsteuerung Version __0BA5__, um unter Nutzung der PG-Schnittstelle darauf zuzugreifen. Die PG-Schnittstelle verwendet hierzu ein nicht dokumentiertes Protokoll zum Programm laden, lesen und zur Diagnose. 
@@ -140,11 +140,11 @@ Zur Peripherie gehören
 ### Steuereinheit
 Die Steuereinheit wird verwendet, um den gesamten Ablauf innerhalb des Basismoduls zu koordinieren. Dazu gehören u.a. die Koordination der internen Vorgänge und der Datentransport.
 
-Die Übersetzung des Schaltprogramms in ausführbare Anweisungen erfolgt sobald _LOGO!_ in den Betriebszustand _RUN_ wechselt. Die Verknüpfungen vom Schaltprogramm werden aus dem Ladespeicher gelesen, in einem Zwischencode (Steuerungsprogramm) übersetzt und in den Arbeitsspeicher gehalten (1).
+Die Übersetzung des Schaltprogramms in ausführbare Anweisungen erfolgt, sobald _LOGO!_ in den Betriebszustand _RUN_ wechselt. Die Verknüpfungen vom Schaltprogramm werden aus dem Ladespeicher gelesen, in einem Zwischencode (Steuerungsprogramm) übersetzt und in den Arbeitsspeicher gehalten (1).
 
-Kennzeichen einer jeden SPS ist die über die Firmware gesteuerte zyklische Programmabarbeitung, so auch bei der LOGO! Kleinsteuerung. Im Betriebszustand _RUN_ führt die LOGO! die Anweisungem vom Schaltprogramm zyklisch aus. Die Steuereinheit ruft bei jedem Zyklus das Steuerungsprogramm auf führt die Anweisungsbefehle Schrittweise aus. Typische Zykluszeiten liegen im Bereich von etwa 100 ms (Zykluszeit je Funktion < 0,1ms).
+Kennzeichen einer jeden SPS ist die über die Firmware gesteuerte zyklische Programmabarbeitung, so auch bei der _LOGO!_ Kleinsteuerung. Im Betriebszustand _RUN_ führt die _LOGO!_ die Anweisungem vom Schaltprogramm zyklisch aus. Die Steuereinheit ruft bei jedem Zyklus das Steuerungsprogramm auf und führt die Anweisungsbefehle Schrittweise aus. Typische Zykluszeiten liegen im Bereich von etwa 100 ms (Zykluszeit je Funktion < 0,1ms).
 
-Ein Programzyklus wird in drei Schritten ausgeführt:
+Ein Programmzyklus wird in drei Schritten ausgeführt:
 1. Zuerst erfolgt eine Initialisierung des Programmzyklus. Hierbei werden Zeiten gestartet, die Ausgänge anhand des Prozessabbildes der Ausgänge _PA_ gesetzt, sowie die Zustände der Eingänge ausgelesen und in das Prozessabbild der Eingänge _PE_ übernommen.
 2. Anschließend werden die Anweisungsbefehle vom Steuerungsprogramm sequentiell abgearbeitet, wobei weitere Werte wie Zeiten, Zählern und Merker berücksichtigt werden.
 3. Als letzter Schritt wird die PG-Schnittstelle für Senden/Empfangen von Daten bedient, der interne Status aktualisiert und der Zyklus beginnt erneut. 
@@ -184,7 +184,7 @@ Die Steuereinheit ist über die Busverbindung mit den anderen Systembereichen wi
 ### Rechenwerk
 Der Begriff wird häufig synonym mit Arithmetisch-Logischen Einheit (_ALU_) gebraucht, genau genommen stellt eine _ALU_ jedoch lediglich die zentrale Komponente eines Rechenwerks dar, das zusätzlich aus einer Reihe von Hilfs- und Statusregistern besteht. Die _ALU_ selbst enthält hingegen keine Registerzellen und stellt somit ein reines Schaltnetz dar.
 
-Beim Ausführen von Operationen verknüpft die _ALU_ zwei Binärwerte (Akku1 und Akku 2) mit gleicher Stellenzahl miteinander und stellt das Ergebnis der Rechenoperation in Akku 1 zur Verfügung. Es können sowohl Bit, Byte oder Wortoperationen durchgeführt werden. 
+Beim Ausführen von Operationen verknüpft die _ALU_ zwei Binärwerte (Akku 1 und Akku 2) mit gleicher Stellenzahl miteinander und stellt das Ergebnis der Rechenoperation in Akku 1 zur Verfügung. Es können sowohl Bit, Byte als auch Wortoperationen durchgeführt werden. 
 
 ```
 /---------------------------------------------------\
@@ -207,7 +207,7 @@ Beim Ausführen von Operationen verknüpft die _ALU_ zwei Binärwerte (Akku1 und
 >Abb: Schematische Darstellung Arithmetisch-Logischen Einheit
 
 ### Zeiten, Zähler und Merker
-Für diese Systembereiche sind eigene Speicherbereiche vorhanden, in denen die Steuereinheit die Daten entsprechend den Datentypen ablegt. Merker sind interne Ausgänge, in die Zwischenergebnisse gespeichert werden. Auf sie kann lesend und schreibend zugegriffen werden. Merker sind flüchtig, die bei Spannungsausfall ihre Daten verlieren.
+Für diese Systembereiche sind eigene Speicherbereiche vorhanden, in denen die Steuereinheit die Daten entsprechend der Datentypen ablegt. Merker sind interne Ausgänge, in die Zwischenergebnisse gespeichert werden. Auf sie kann lesend und schreibend zugegriffen werden. Merker sind flüchtig, die bei Spannungsausfall ihre Daten verlieren.
 
 ### Prozessabbild der Eingänge und Ausgänge
 Die Zustände der Eingänge und Ausgänge werden in den Speicherbereichen _PE_ und _PA_ gespeichert. Auf diese Daten wird während der Programmbearbeitung zugegriffen. 
@@ -235,7 +235,7 @@ Die Zustände der Eingänge und Ausgänge werden in den Speicherbereichen _PE_ u
 >Abb: Schema _PE_ und _PA_ im Programmzyklus
 
 ### Programmierschnittstelle (PG)
-Die _LOGO!_ Kleinsteuerung besitzt eine PG-Schnittstelle, um die Verbindung zum Programmiergerät/PC herzustellen. Im Betriebszustand _STOP_ kann über die Schnittstelle das Schaltprogramm zwischen PC und Basismodul (und umgekehrt) übertragen werden, sowie Parameter (Echtzeituhr, Displayanzeige, Passwort, Programmname) gesetzt werden. Im Betriebszustand _RUN_ können mittels der _Online-Test_-Funktion aktuelle Werte (Eingänge, Ausgänge, Zustände, Zeiten, Zähler etc.) ausgelesen werden. Die Schnittstelle dient leider nicht zum Anschluss von Erweiterungsbaugruppen oder Bedien- und Beobachtungsgeräten wie bei einer Standard SPS. 
+Die _LOGO!_ Kleinsteuerung besitzt eine PG-Schnittstelle, um die Verbindung zum Programmiergerät bzw. PC herzustellen. Im Betriebszustand _STOP_ kann über die Schnittstelle das Schaltprogramm zwischen PC und Basismodul (und umgekehrt) übertragen werden, sowie Parameter (Echtzeituhr, Displayanzeige, Passwort, Programmname) gesetzt werden. Im Betriebszustand _RUN_ können mittels der _Online-Test_-Funktion aktuelle Werte (Eingänge, Ausgänge, Zustände, Zeiten, Zähler etc.) ausgelesen werden. Die Schnittstelle dient leider nicht zum Anschluss von Erweiterungsbaugruppen oder Bedien- und Beobachtungsgeräten wie bei einer Standard SPS. 
 
 _N_ nicht unterstützt, _R_ lesen unterstützt, _W_ schreiben unterstützt
 
@@ -267,7 +267,7 @@ Aktuelle Analogwerte  | R     | N
 >Tab: Unterstützte Datenkommunikation mit Programmiergerät
 
 ### Bussystem
-Das Bussystem kann unterteilt werden in ein Rückwandbus und Peripheriebus. Der Rückwandbus ist ein interner Bus der optimiert ist für die interne Kommunikation im Basismodul. Der Peripheriebus dient als Schnittstelle für Erweiterungsmodule und wird auch als _P-Bus_ bezeichnet. Hierüber läuft der Datenverkehr zwischen dem Basismodul und den Erweiterungsmodulen. An der rechten Seite vom Basismodul befindet sich hinter eine Klappe die Schnittstelle für den _P-Bus_. Über Busverbinder werden die Erweiterungsmodule untereinander und mit dem Basismodul verbunden. 
+Das Bussystem kann unterteilt werden in ein Rückwandbus und ein Peripheriebus. Der Rückwandbus ist ein interner Bus der optimiert ist für die interne Kommunikation im Basismodul. Der Peripheriebus dient als Schnittstelle für Erweiterungsmodule und wird auch als _P-Bus_ bezeichnet. Hierüber läuft der Datenverkehr zwischen dem Basismodul und den Erweiterungsmodulen. An der rechten Seite vom Basismodul befindet sich hinter eine Klappe die Schnittstelle für den _P-Bus_. Über Busverbinder (integrierte Stecker und Buchsen) werden die Erweiterungsmodule untereinander und mit dem Basismodul verbunden. 
 
 ```
         .-----------.
@@ -291,7 +291,7 @@ Das Bussystem kann unterteilt werden in ein Rückwandbus und Peripheriebus. Der 
 
 Beim _P-Bus_ handelt es sich um einen seriellen Bus, dem Serial Peripheral Interface (SPI). Der SPI-Bus wurde von Motorola für den Master-Slave-Betrieb zwischen Prozessoren und Komponenten entwickelt. Er arbeitet synchron und eignet sich besonders für die Signalverarbeitung und wurde wohl deshalb von _Siemens_ für die Kommunikation zwischen Basis- und Erweiterungsmodule ausgewählt. 
 
-Der _P-Bus_ hat sechs Anschlüsse, nutzt aber nur drei Steuerleitungen für die synchrone Kommunikation zwischen Basismodul (Master) und Erweiterungsmodul (Slave): Zwei Signalleitungen übertragen die Signale "Master Output, Slave Input" (MOSI) und "Master Input, Slave Output" (MISO), die dritte Signalleitung ist für das Taktsignal der Slaves (SCK). Zwei Leitungen werden für die Spannungsversorgung (VCC und GND) genutzt und es existiert eine zusätzliche Leitung für Masse (GND).
+Der _P-Bus_ hat sechs Anschlüsse, nutzt aber nur drei Steuerleitungen für die synchrone Kommunikation zwischen Basismodul (Master) und Erweiterungsmodul (Slave): Zwei Signalleitungen übertragen die Signale "Master Output, Slave Input" (MOSI) und "Master Input, Slave Output" (MISO), die dritte Signalleitung ist für das Taktsignal der Slaves (SCK). Zwei weitere Leitungen werden für die Spannungsversorgung (VCC und GND) genutzt und es existiert eine zusätzliche Leitung für Masse (GND).
 
 Das Taktsignal wird im Basismodul generiert und an alle Erweiterungsmodule geführt. Die Taktfrequenz beträgt bei einer __0BA5__ 250kHz (spätere Versionen nutzen Taktraten bis zu einem Megahertz, bspw. __0BA8__). Über die MOSI-Leitung wird das Ausgangssignal des Basismoduls zu den Erweiterungsmodulen geführt und über die MISO-Leitung das Ausgangssignal eines Erweiterungsmodul zurück zum Basismodul. 
 
@@ -304,7 +304,7 @@ Es gilt DIN IEC 61131-3 für eine normgerechte SPS.
 
 Bauteile
 * 4A SMD-Sicherung OMF-125
-* Woderstand 0 Ohm
+* Widerstand 0 Ohm
 * Kondensator 22nF, 220nF, ...
 * Gleichrichter UG18
 * Unidirektionale Suppressordiode PJ1409 FMX
@@ -414,7 +414,7 @@ __Hinweis:__ Beim Einschalten der _LOGO!_ Variante mit _Transistorausgang_ wird 
 
 Bauteile
 * 4A SMD-Sicherung OMF-125
-* SMD PROFET ITS 4140N
+* SMD PROFET [ITS 4140N](http://www.mikrocontroller.net/attachment/283715/ITS4140.pdf)
 * Schottky Diode / Gleichrichter PJ1539 SK34
 * Kondensator 10nF, ...
 
@@ -478,7 +478,7 @@ Die Programmbearbeitung erfolgt ausschließlich im Bereich von Arbeitsspeicher u
 >Abb: Speicher Blockdiagramm
 
 ### Festwertspeicher
-Der Festwertspeicher ist ein Nur-Lese-Speicher (engl. Read Only Memory, kurz _ROM_). Hierauf befindet sich die _LOGO!_ Firmware, welche vom Hersteller Siemens stammt. _Read Only_ deshalb, weil der Speicher nicht gelöscht oder geändert werden kann und zudem nicht flüchtig ist. Bei Spannungsausfall bleiben die Daten erhalten. 
+Der Festwertspeicher ist ein Nur-Lese-Speicher (engl. Read Only Memory, kurz _ROM_). Hierauf befindet sich die _LOGO!_ Firmware, welche vom Hersteller _Siemens_ stammt. _Read Only_ deshalb, weil der Speicher nicht gelöscht oder geändert werden kann und zudem nicht flüchtig ist. Bei Spannungsausfall bleiben die Daten erhalten. 
 
 ### Ladespeicher
 Alle Konfigurationsdaten sind im Ladespeicher vom Basismodul gespeichert. Unter anderem das Anwenderprogramm, sowie die Funktionsparameter und evtl. noch Passwort, Programmname, Meldetexte und Blocknamen. Der Ladespeicher ist ein digitaler Flash-EEPROM Speicherbaustein. Die Daten bleiben auch bei Spannungsausfall erhalten. Über die Schnittstelle zum Programmiergerät werden die Schaltdaten inkl. der Konfiguration (kurz Schaltprogram) in den Ladespeicher geladen.
@@ -489,15 +489,15 @@ Beim Arbeitsspeicher (engl. Random Access Memory, kurz _RAM_) handelt es sich um
 Im Arbeitsspeicher werden die ablaufrelevanten Programm- und Datenbausteine sowie Konfigurationsdaten abgelegt (4). Der Arbeitsspeicher dient zur Abarbeitung, sowie zur Bearbeitung der Daten des Steuerungsprogramms (5). Dazu werden die vom Ladespeicher ablaufrelevanten Teile des Schaltrogramms beim Wechsel vom Betriebszustand _STOP_ nach _RUN_ geladen (1) und von einem Interpreter übersetzt und das Ergebnis als Steuerungsprogramm im Arbeitsspeicher gespeichert (2).
 
 ### Systemspeicher
-Der Systemspeicher ist ein flüchtiger Speicher (_RAM_) und in Operandenbereiche aufgeteilt. Im Systemspeicher werden die Zustände der Eingänge und Ausgänge über das Prozessabbild (_PE_ und _PA_), die Zeiten (_T_), Zähler (_C_), Merker (_M_) und der Stack und Statusdaten gespeichert. Während eine Programzyklus werden auf die Datem im Systemspeicher zugegriffen und Programmzustände aktualisiert (3). 
+Der Systemspeicher ist ein flüchtiger Speicher (_RAM_) und in Operandenbereiche aufgeteilt. Im Systemspeicher werden die Zustände der Eingänge und Ausgänge über das Prozessabbild (_PE_ und _PA_), die Zeiten (_T_), Zähler (_C_), Merker (_M_) und der Stack und Statusdaten gespeichert. Während eine Programzyklus werden auf die Daten im Systemspeicher zugegriffen und Programmzustände aktualisiert (3). 
 
 ### Adressierung
 _LOGO!_ __0BA5__ nutzt eine 16-Bit-Adressierung. Vereinfacht dargestellt bedeutet dies, dass die Speicherarchitektur so ausgelegt ist, dass jede Speicherstelle durch einen 16Bit-Zeiger (also 2 Byte) direkt adressiert werden kann. Die _LOGO!_ Kleinsteuerung __0BA5__ nutzt teilweise eine Segmentierung, sodass auch 8Bit-Zeiger (Verweise) zu Anwendung kommen, um eine Speicherstelle zu adressieren. 
 
 ### Speichereinheit
-Die kleinste adressierbare Einheit (Speicherstelle) ist ein Byte. Es besteht aus 8 Bits und sein Inhalt wird hier mit zwei hexadezimalen Ziffern angegeben, wobei jede Ziffer für 4 Bits entsprechend einem Halb-Byte steht. Das Halb-Byte wird hier teilweise auch als [Nibble](#http://de.wikipedia.org/wiki/Nibble) bezeichnet. Es umfasst eine Datenmenge von 4 Bits. 
+Die kleinste adressierbare Einheit (Speicherstelle) ist ein Byte. Diese besteht aus 8 Bits und der Inhalt wird hier mit zwei hexadezimalen Ziffern angegeben, wobei jede Ziffer für 4 Bits entsprechend einem Halb-Byte steht. Das Halb-Byte wird in dieser Dokumentation teilweise auch als [Nibble](#http://de.wikipedia.org/wiki/Nibble) bezeichnet. Ein Nibble umfasst eine Datenmenge von 4 Bits. 
 
-Bei Bitdarstellungen werden die Bits innerhalb einer Binärzahl nach [LSB-0](http://de.wikipedia.org/wiki/Bitwertigkeit) nummeriert, d.h. gemäß ihrer absteigenden Wertigkeit (gelesen von links nach rechts) ist das Bit0 (= das Bit Index 0) das niedrigstwertige. 
+Bei Bit-Darstellungen werden die Bits innerhalb einer Binärzahl nach [LSB-0](http://de.wikipedia.org/wiki/Bitwertigkeit) nummeriert, d.h. gemäß ihrer absteigenden Wertigkeit (gelesen von links nach rechts) ist das Bit0 (= das Bit Index 0) das niedrigstwertige. 
 
 Darstellung:
 ```
@@ -510,7 +510,7 @@ MSB | 7   6   5   4 | 3   2   1   0 | LSB
 >Abb: Byte, Nibble
 
 ### Byte-Reihenfolge
-Die Byte-Reihenfolge im _LOGO!_ ist [Little-Endian](http://de.wikipedia.org/wiki/Byte-Reihenfolge), sprich das kleinstwertige Byte wird an der Anfangsadresse gespeichert bzw. die kleinstwertige Komponente zuerst genannt.
+Die Byte-Reihenfolge im _LOGO!_ ist [Little-Endian](http://de.wikipedia.org/wiki/Byte-Reihenfolge), sprich das niederwertige Byte wird an der Anfangsadresse gespeichert bzw. die niederwertige Komponente zuerst genannt.
 
 Beispiel:
 ```
@@ -526,73 +526,73 @@ Beispiel:
 >Abb: Byte-Reihenfolge im Speicher bei Little-Endian
 
 ## <a name="Adresslayout"></a>Adressübersicht
-Das folgende Adresslayout ist ein Abbild des dekodierten Ladespeichers einer _LOGO!_ __0BA5__. Auf den Lagespeicher kann (bis auf wenige Ausnahmen) nur im Betriebszustand _STOP_ zugegriffen werden. 
+Das folgende Adresslayout ist ein Abbild des dekodierten Ladespeichers einer _LOGO!_ __0BA5__. Auf den Ladespeicher kann (bis auf wenige Ausnahmen) nur im Betriebszustand _STOP_ zugegriffen werden. 
 
 ### Parameter
-| Beispiel    | Adresse     | Länge |   |                                                        |
-|-------------|-------------|-------|---|--------------------------------------------------------|
-|             | [0522](#0522)        | 1     | W |                                                        |
-|             | [0552](#0552)        | 1     |   | Displayinhalt nach Netz-Ein                            |
-| 05 53 00 05 | [0553](#0553) - 0558 | 5     |   | Einstellung des Analogausgangs im Betriebszustand _STOP_ |
-| 02 05 5E    | [055E](#055E)        | 1     |   | Schaltprogramm Checksum HiByte                         |
-| 02 05 5F    | [055F](#055E)        | 1     |   | Schaltprogramm Checksum LoByte                         |
-| 05 66 00 0A | 0566 - 0570 | 10    |   | Passwortspeicherbereich                                |
-| 05 70 00 10 | [0570](#0570) - 0580 | 16    |   | Programmname                                           |
-|             | 0580 - 05C0 | 64    |   | = 0 (64 = 0040h)                                       |
+| Beispiel    | Adresse              | Länge |   |                                                          |
+|-------------|----------------------|-------|---|----------------------------------------------------------|
+|             | [0522](#0522)        | 1     | W |                                                          |
+|             | [0552](#0552)        | 1     |   | Displayinhalt nach Netz-Ein                              |
+| 05 53 00 05 | [0553](#0553) - 0558 | 5     |   | Einstellung des Analogausgangs im Betriebszustand _STOP_ |
+| 02 05 5E    | [055E](#055E)        | 1     |   | Schaltprogramm Checksum HiByte                           |
+| 02 05 5F    | [055F](#055E)        | 1     |   | Schaltprogramm Checksum LoByte                           |
+| 05 66 00 0A | 0566 - 0570          | 10    |   | Passwortspeicherbereich                                  |
+| 05 70 00 10 | [0570](#0570) - 0580 | 16    |   | Programmname                                             |
+|             | 0580 - 05C0          | 64    |   | = 0 (64 = 0040h)                                         |
 
 ### Textbausteine
-| Beispiel    | Adresse     | Länge |   |                                                        |
-|-------------|-------------|-------|---|--------------------------------------------------------|
-| 05 C0 00 40 | [05C0](#05C0) - 0600 | 64    |   | Verweis auf Blockname                                  |
-| 06 00 02 00 | [0600](#0600) - 0800 | 512   |   | Blocknamen 8 Zeichen                                   |
-| 08 00 02 80 | [0800](#0800) - 0A80 | 640   |   | 10 Meldetexte; jeweils 64 Bytes pro Textfeld           |
-|             | 0A80 - 0C00 | 384   |   | = 0 (384 = 0180h)                                      |
+| Beispiel    | Adresse              | Länge |   |                                              |
+|-------------|----------------------|-------|---|----------------------------------------------|
+| 05 C0 00 40 | [05C0](#05C0) - 0600 | 64    |   | Verweis auf Blockname                        |
+| 06 00 02 00 | [0600](#0600) - 0800 | 512   |   | Blocknamen 8 Zeichen                         |
+| 08 00 02 80 | [0800](#0800) - 0A80 | 640   |   | 10 Meldetexte; jeweils 64 Bytes pro Textfeld |
+|             | 0A80 - 0C00          | 384   |   | = 0 (384 = 0180h)                            |
 
 ### Indirekte Adressierung
-| Beispiel    | Adresse     | Länge |   |                                                        |
-|-------------|-------------|-------|---|--------------------------------------------------------|
-| 0C 00 00 14 | [0C00](#0C00) - 0C14 | 20    |   | Verweis auf Ausgänge, Merker (0E20 - 0EE8)             |
-| 0C 14 01 04 | [0C14](#0C14) - 0D18 | 260   |   | Verweis auf Programmzeilenspeicher (130 Blöcke)              |
-|             | 0D18 - 0E20 | 264   |   | = 0 (264 = 0108h)                                      |
+| Beispiel    | Adresse              | Länge |   |                                                 |
+|-------------|----------------------|-------|---|-------------------------------------------------|
+| 0C 00 00 14 | [0C00](#0C00) - 0C14 | 20    |   | Verweis auf Ausgänge, Merker (0E20 - 0EE8)      |
+| 0C 14 01 04 | [0C14](#0C14) - 0D18 | 260   |   | Verweis auf Programmzeilenspeicher (130 Blöcke) |
+|             | 0D18 - 0E20          | 264   |   | = 0 (264 = 0108h)                               |
 
 ### Schaltprogramm
-| Beispiel    | Adresse     | Länge |   |                                                        |
-|-------------|-------------|-------|---|--------------------------------------------------------|
-| 0E 20 00 28 | [0E20](#0E20) - 0E48 | 40    |   | Digitalausgänge Q1 bis Q16                             |
-| 0E 48 00 3C | [0E48](#0E48) - 0E84 | 60    |   | Merker M1 bis M24                                      |
-| 0E 84 00 14 | [0E84](#0E84) - 0E98 | 20    |   | Analogausgang AQ1, AQ2 / Analoge Merker AM1 bis AM6    |
-| 0E 98 00 28 | [0E98](#0E98) - 0EC0 | 40    |   | Offene Klemme X1 bis X16                               |
-| 0E C0 00 28 | 0EC0 - 0EE8 | 40    |   |                                                        |
-| 0E E8 07 D0 | [0EE8](#0EE8) - 16B8 | 2000  |   | Programmzeilenspeicher                                 |
+| Beispiel    | Adresse              | Länge |   |                                                     |
+|-------------|----------------------|-------|---|-----------------------------------------------------|
+| 0E 20 00 28 | [0E20](#0E20) - 0E48 | 40    |   | Digitalausgänge Q1 bis Q16                          |
+| 0E 48 00 3C | [0E48](#0E48) - 0E84 | 60    |   | Merker M1 bis M24                                   |
+| 0E 84 00 14 | [0E84](#0E84) - 0E98 | 20    |   | Analogausgang AQ1, AQ2 / Analoge Merker AM1 bis AM6 |
+| 0E 98 00 28 | [0E98](#0E98) - 0EC0 | 40    |   | Offene Klemme X1 bis X16                            |
+| 0E C0 00 28 | 0EC0 - 0EE8          | 40    |   |                                                     |
+| 0E E8 07 D0 | [0EE8](#0EE8) - 16B8 | 2000  |   | Programmzeilenspeicher                              |
 
 ### Firmware
-| Beispiel    | Adresse     | Länge |   |                                                        |
-|-------------|-------------|-------|---|--------------------------------------------------------|
-| 02 1F 00    | 1F00        | 1     |   |                                                        |
-| 02 1F 01    | 1F01        | 1     |   |                                                        |
-| 02 1F 02    | [1F02](#1F02)        | 1     | R | Ident Nummer                                           |
-| 02 1F 03    | [1F03](#1F02) - 1F08 | 5     | R | Revision der Firmware                                  |
+| Beispiel    | Adresse              | Länge |   |                       |
+|-------------|----------------------|-------|---|-----------------------|
+| 02 1F 00    | 1F00                 | 1     |   |                       |
+| 02 1F 01    | 1F01                 | 1     |   |                       |
+| 02 1F 02    | [1F02](#1F02)        | 1     | R | Ident Nummer          |
+| 02 1F 03    | [1F03](#1F02) - 1F08 | 5     | R | Revision der Firmware |
 
 ### Systemfunktion Echtzeituhr, S/W
-| Beispiel    | Adresse     | Länge |   |                                                        |
-|-------------|-------------|-------|---|--------------------------------------------------------|
-|             | 4100        | 1     | W |                                                        |
-| 01 43 00 00 | [4300](#FB00)        | 1     | W | Werte speichern: RTC=00                                |
-| 01 43 01 00 | [4301](#FB00)        | 1     | W | Werte speichern: S/W=00                                |
-| 01 44 00 00 | [4400](#FB00)        | 1     | W | Werte laden: RTC=00                                    |
-| 01 44 01 00 | [4400](#FB00)        | 1     | W | Werte laden: S/W=00                                    |
+| Beispiel    | Adresse       | Länge |   |                         |
+|-------------|---------------|-------|---|-------------------------|
+|             | 4100          | 1     | W |                         |
+| 01 43 00 00 | [4300](#FB00) | 1     | W | Werte speichern: RTC=00 |
+| 01 43 01 00 | [4301](#FB00) | 1     | W | Werte speichern: S/W=00 |
+| 01 44 00 00 | [4400](#FB00) | 1     | W | Werte laden: RTC=00     |
+| 01 44 01 00 | [4400](#FB00) | 1     | W | Werte laden: S/W=00     |
 
 ### Systemfunktion Passwort
-| Beispiel    | Adresse     | Länge |   |                                                        |
-|-------------|-------------|-------|---|--------------------------------------------------------|
-| 01 47 40 00 | 4740        | 1     | W | = 00, Passwort lesen/setzen initialisieren             |
-| 01 48 00 00 | 4800        | 1     | W |                                                        |
-| 02 48 FF    | [48FF](#48FF)        | 1     | R | Passwort vorhanden?                                    |
+| Beispiel    | Adresse       | Länge |   |                                            |
+|-------------|---------------|-------|---|--------------------------------------------|
+| 01 47 40 00 | 4740          | 1     | W | = 00, Passwort lesen/setzen initialisieren |
+| 01 48 00 00 | 4800          | 1     | W |                                            |
+| 02 48 FF    | [48FF](#48FF) | 1     | R | Passwort vorhanden?                        |
 
 ### Parameter Echtzeituhr
-| Beispiel    | Adresse     | Länge |   |                                                        |
-|-------------|-------------|-------|---|--------------------------------------------------------|
-| 02 FB 00    | [FB00](#FB00) - FB05 | 6     |   | Echtzeituhr, Sommer-/Winterzeitumstellung              |
+| Beispiel    | Adresse              | Länge |   |                                           |
+|-------------|----------------------|-------|---|-------------------------------------------|
+| 02 FB 00    | [FB00](#FB00) - FB05 | 6     |   | Echtzeituhr, Sommer-/Winterzeitumstellung |
 
 
 __Hinweis:__
@@ -603,11 +603,11 @@ Maximaler Bereich = 0E 20 08 98 Adr. 0E20 - 16B8
 # <a name="Kapitel2"></a>Kapitel 2 - Parameterspeicher
 
 ## <a name="0552"></a>Displayinhalt nach Netz-Ein
-Mit Displayinhalt nach Netz-Ein wird festgelegt, was auf dem Display der _LOGO!_ angezeigt wird, wenn Sie diese eingeschaltet wird. 
+Mit Displayinhalt nach Netz-Ein wird festgelegt, was auf dem Display der _LOGO!_ Kleinsteuerung angezeigt wird, wenn Sie diese eingeschaltet wird. 
 
-Die Festlegung des Displayinhaltes nach Netz-Ein ist Teil der Parametereigenschaften (vergl. _S7_ Systemdatenbaustein) und wird beim Übertragen des Schaltprogramms ebenfalls übertragen und auf der _LOGO!_ gespeichert.
+Die Festlegung des Displayinhaltes nach Netz-Ein ist Teil der Parametereigenschaften (vergl. _S7_ Systemdatenbaustein) und wird beim Übertragen des Schaltprogramms ebenfalls übertragen und auf der _LOGO!_ Kleinsteuerung gespeichert.
 
-Speicherbereich: 0552, 1 Byte
+Speicherbereich: `0552`, 1 Byte
 
 Zugriffsmethode: Lesen und Schreiben
 
@@ -1380,11 +1380,11 @@ Der Programmzeilenspeicher ist Teil des Schaltprogramms (vergl. _S7_ Programmbau
 Ein Block ist eine Funktion, die eine Ausgangsinformationen Aufgrund einer Informationen an den Eingängen setzt. Die Firmware bestimmt die nutzbaren Funktionen, die für unterschiedliche Aufgaben eingesetzt werden können (vergl. _S7_ Systemfunktionen). 
 
 ### Darstellung am Verknüpfungseingang
-Alle Blöcke sind im Programmzeilenspeicher `0EE8` abgelegt und werden mit einem 16bit Wert (Datentyp Word) im Wertebereich `8000..C08C` am Eingang eines Blocks, Merkers oder einer Ausgangsklemme dargestellt. 
+Alle Blöcke sind ab Programmzeilenspeicher `0EE8` abgelegt und werden mit einem 16bit Wert (Datentyp Word) im Wertebereich `8000..C08C` am Eingang eines Blocks, Merkers oder einer Ausgangsklemme dargestellt. 
 
 Bei einem Block ist das Most Significant Bit (MSB = `1`) vom Word immer gesetzt. Das niederwertige Byte vom Word (_LoByte_) benennt die Blocknummer im Wertebereich `0A..8C`, entsprechend _B001_ bis _B130_.
 
-Bestimmte Eingänge von Grund- und Sonderfunktionen können einzeln negieren, d.h. liegt an dem bestimmten Eingang eine `1` an, so verwendet das Schaltprogramm eine `0`. Liegt eine `0` an, so wird eine `1` verwendet. Diese Information ist im Bit 7 vom _HiByte_ gespeichert:
+Bestimmte Eingänge von Grund- und Sonderfunktionen können einzeln negiert werden, d.h. liegt an dem bestimmten Eingang eine `1` an, so verwendet das Schaltprogramm eine `0`. Liegt eine `0` an, so wird eine `1` verwendet. Diese Information ist im Bit 7 vom _HiByte_ gespeichert:
 
 Eingang | HiByte | BIN
 --------|--------|---------------
@@ -2759,7 +2759,7 @@ AI7-> AM6-> AQ2 / AI2-> AM6-> AQ2
 
 ## <a name="055E"></a>Schaltprogramm Checksum
 
-Im Betriebszustand _RUN_ können mittels der _Online-Test_-Funktion aktuelle Werte ausgelesen werden. Bei der Übertragung wird eine Check-Summe mitgesendet, die mit den Werten von Adresse 055E-055F übereinstimmen muss. Sofern die Werte nicht identisch sind, stimmt das Schaltprogramm in der _LOGO!_ SPS nicht mit dem in _LOGO!Soft Comfort_ geladenen Schaltprogramm überein. Üblicherweise fordert _LOGO!Soft Comfort_ den Anwender auf, das Schaltprogramm zu aktualisieren. 
+Im Betriebszustand _RUN_ können mittels der _Online-Test_-Funktion aktuelle Werte ausgelesen werden. Bei der Übertragung wird eine Check-Summe mitgesendet, die mit den Werten von Adresse `055E-055F` übereinstimmen muss. Sofern die Werte nicht identisch sind, stimmt das Schaltprogramm in der _LOGO!_ SPS nicht mit dem in _LOGO!Soft Comfort_ geladenen Schaltprogramm überein. Üblicherweise fordert _LOGO!Soft Comfort_ den Anwender auf, das Schaltprogramm zu aktualisieren. 
 
 ### Darstellungsformat im Ladespeicher
 
@@ -3007,17 +3007,17 @@ Meist werden in der Industrie die _großen_ Steuerungen für die Automatisierung
 Im privaten Bereich ist dies nicht so wichtig. Da zählt der Preis und die Anforderung an Funktion und Verfügbarkeit ist meist geringer. Eine _LOGO!_ Kleinsteuerung ist deutlich günstiger und wenn man bei Ausfall ein paar Tage bestimmte Dinge manuell bedienen muss, geht dies meist auch. 
 
 ### _LOGO!_ vs. _MCU_
-Wenn das Programm auf einen Microcontroller eingebracht ist, dann hat man nur den "nackten" Chip. Eine stabile Spannungsversorgung, die Zuordnung der PINs auf die Ein- und Ausgänge, die Pegelanpasusng für die Eingangssignale, passend geschützte Ausgänge, usw muss zusätzlich bedacht werden.
+Wenn das Programm auf einen Microcontroller eingebracht ist, dann hat man nur den "nackten" Chip. Eine stabile Spannungsversorgung, die Zuordnung der PINs auf die Ein- und Ausgänge, die Pegelanpasusng für die Eingangssignale, passend geschützte Ausgänge, usw. müssen zusätzlich bedacht werden.
 
-Bei einer _LOGO!_ Kleinsterung musst man sich um diese Dinge wenig Gedanken machen. Technik und _spielerei_ sind schön, müssen aber auch im Heimumfeld zuverlässig, intuitiv und einfacher als _ohne_ funktionieren. Eine Lösung mittels _LOGO!_ kann daher im Zweifel aus Gründen der Wartbarkeit und Nachvollziehbarkeit sinnvoller als eine Controller-Lösung sein. 
+Bei einer _LOGO!_ Kleinsterung muss man sich um diese Dinge wenig Gedanken machen. Technik und _spielerei_ sind schön, müssen aber auch im Heimumfeld zuverlässig, intuitiv und einfacher als _ohne_ funktionieren. Eine Lösung mittels _LOGO!_ kann daher im Zweifel aus Gründen der Wartbarkeit und Nachvollziehbarkeit sinnvoller als eine Controller-Lösung sein. 
 
-### Was macht eine _LOGO!_ Kleinsteuertnug?
+### Was macht eine _LOGO!_ Kleinsteuerung?
 Oberflächlich gesehen nur drei Sachen:
 * Eingänge lesen
 * Logische Verknüpfungen ausführen
 * Ausgänge schreiben
 
-Aber eine _LOGO!_ Steuerung macht mehr als das reine Abarbeiten des Schaltprogrammes, z.B. Kommunikation mit der Peripherie, Programmänderungen in RUN-Modus verwalten, Diagnose druchführen usw. Es ist ein eigenes Betriebssystem auf der _LOGO!_ vorhanden, welches diese Aufgaben verwaltet. Näher betrachtet gibt es vielfältige Aufgaben, die die eine Steuerung übernimmt: 
+Aber eine _LOGO!_ Steuerung macht mehr als das reine Abarbeiten des Schaltprogrammes, z.B. Kommunikation mit der Peripherie, Programmänderungen in RUN-Modus verwalten, Diagnose druchführen usw. Es ist ein eigenes Betriebssystem auf der _LOGO!_ vorhanden, welches diese Aufgaben verwaltet. Näher betrachtet gibt es vielfältige Aufgaben, die die Steuerung übernimmt:
 * Kommunikation über PG-Schnittstelle
 * Kommunikation mit Erweiterungsmodulen
 * Visualisierung
@@ -3026,9 +3026,9 @@ Aber eine _LOGO!_ Steuerung macht mehr als das reine Abarbeiten des Schaltprogra
 * Analogwertverarbeitung
 * ...
 
-Aber ein Wunderwerk der Technik ist die _LOGO!_ Kleinsteuerung eher nicht. Genauso wie es unzählige Varianten gibt ein Gerät zu bauen, gibt es unzählige Varianten eine vernünftige _SPS_ zu bauen. Eine _LOGO!_ Kleinsteuerung ist jedoch nichts anderes als ein _normales Gerät_, dass einige Bits liesst und ausgibt. Daher ist jeder halbwegs geeignete Mikrocontroller schnell genug für den Ablauf eines Schaltprogramms.
+Aber ein Wunderwerk der Technik ist die _LOGO!_ Kleinsteuerung eher nicht. Genauso wie es unzählige Varianten gibt ein Gerät zu bauen, gibt es unzählige Varianten eine vernünftige _SPS_ zu bauen. Eine _LOGO!_ Kleinsteuerung ist nichts anderes als ein _normales Gerät_, dass einige Bits liest und ausgibt. Daher ist jeder halbwegs geeignete Mikrocontroller schnell genug für den Ablauf eines Schaltprogramms.
 
-Der Hauptaufwand einer _LOGO!_ liegt nicht in der CPU, sondern in der ordentlichen Entkopplung und Schutz der Aus- und Eingänge. Nicht ohne Grund haben sich _SPS_ im Industrieumfeld durchgesetzt. Auch schon vor 15 Jahren waren einige Unternehmer tätig und wollten eigene Kleinsteuerungen mit Standard-Microcontroller verkaufen. Heute will aber Niemend mehr diese Lösungen haben, denn standardisierte und erprobte Industriegeräte sind gefragt. 
+Der Hauptaufwand einer _LOGO!_ liegt nicht in der CPU, sondern in der ordentlichen Entkopplung und Schutz der Aus- und Eingänge. Nicht ohne Grund haben sich _SPS_-Systeme im Industrieumfeld durchgesetzt. Auch schon vor 15 Jahren waren einige Unternehmer tätig und wollten eigene Kleinsteuerungen mit Standard-Microcontroller verkaufen. Heute will aber Niemend mehr diese Lösungen haben, denn standardisierte und erprobte Industriegeräte sind gefragt. 
 
 ### Wieviel Speicher hat die Hardware? 
 Die größe des Schaltprogramm ist fest vorgegeben und liegt in einem Flash (bzw. EEPROM). Die variablen Teile eines Schaltprogrammes, die Ein- und Ausgaben, Datenbereiche liegen im RAM. Fällt wirklich einmal der Strom aus, so wird die Vorbesetzung von Datenbereichen aus einem Anlaufverfahren durgeführt. Alle Werte haben erst nach einem Zyklus gültige Werte. 
@@ -3040,10 +3040,10 @@ Ich weiß zwar nicht, wie es Siemens macht, könnte mir aber vorstellen, dass di
 Wenn es um Fehlererkennung und Behandlung geht, muss man im Betrieb damit rechnen, dass irgend etwas passiert, was nicht zum normalen Ablauf gehört (Kurzschlüsse, Abreißen von Verbrauchern, Verrechnen). Je größer die Gefahr bei Fehlern, desto größer der Schaltungstechnische Aufwand. Für sicherheitsrelevante Funktionen gibt es Normen. Bei [Microchip](http://ww1.microchip.com/downloads/en/AppNotes/01229A.pdf) sind hierzu ein paar der Tests beschrieben. 
 
 ### Wie werden die Anforderungen an Temperatur realisiert? 
-Die Temperaturanforderungen an eine _LOGO!_ sind nicht so hoch wie Vergleichsweise zur Automobiltechnik, die Temperaturbereiche zwischen -40 .. 85 oder 105 oder 125 Grad Celsius kennen. Eigenes hierzu hat aber _Siemens_ die _SIPLUS_ Serie aufgelegt. Bei einem _LOGO! SIPLUS_-Produkt wird eine _LOGO!_ fit gemacht für Temperaturbereiche von -40°C bis +70°C. Hinzu kommt aber auch dass erweiterte Anforderungen an Luftfeuchtigkeit (bis zu 100% RH), mechanische Belastung (wie z.B. Sand und Staub oder Salznebel) oder auch Einsatzorte (Aufstellhöhen bis zu 5000m) dabei umgesetzt werden. 
+Die Temperaturanforderungen an eine _LOGO!_ sind nicht so hoch wie Vergleichsweise zur Automobiltechnik, die Temperaturbereiche zwischen -40 .. 85 oder 105 oder 125 Grad Celsius kennen. Eigens hierzu hat aber _Siemens_ die _SIPLUS_ Serie aufgelegt. Bei einem _LOGO! SIPLUS_-Produkt wird eine _LOGO!_ fit gemacht für Temperaturbereiche von -40°C bis +70°C. Hinzu kommt aber auch, dass erweiterte Anforderungen an Luftfeuchtigkeit (bis zu 100% RH), mechanische Belastung (wie z.B. Sand und Staub oder Salznebel) oder auch Einsatzorte (Aufstellhöhen bis zu 5000m) dabei umgesetzt werden. 
 
 ### Warum keine Programmiersprache wie _C_? 
-Eine _LOGO!_ Kleinsteuerung programmiert man nicht, sondern es wird ein Schaltprogramm geschrieben für eine Art Interpreter. Der Interpreter übernimmt die Arbeit und als Anwender braucht man sich keinerlei Gedanken darüber machen, das irgendwo ein Speicher überläuft oder ein _Pointer_ falsch gesetzt wurde. Das erstellen eines Schaltprogrammes mit _LOGO!_ SoftComfort ist speziell für die Bedürfnisse einer _LOGO!_ erdacht. Man erhält ein funktionierendes Programm in kürzerer Zeit. Wenn man z.B. nur zwei Eingänge miteinander verknüpfen will, ist die Wahrscheinlichkeit einen Fehler einzubauen, geringer als bei _Assembler_ oder _C_. 
+Eine _LOGO!_ Kleinsteuerung programmiert man nicht, sondern es wird ein Schaltprogramm geschrieben für eine Art Interpreter. Der Interpreter übernimmt die Arbeit und als Anwender braucht man sich keinerlei Gedanken darüber machen, das irgendwo ein Speicher überläuft oder ein _Pointer_ falsch gesetzt wird. Das Erstellen eines Schaltprogrammes mit _LOGO!Soft Comfort_ ist speziell für die Bedürfnisse einer _LOGO!_ erdacht. Man erhält ein funktionierendes Programm in kürzerer Zeit. Wenn man z.B. nur zwei Eingänge miteinander verknüpfen will, ist die Wahrscheinlichkeit einen Fehler einzubauen, geringer als bei _Assembler_ oder _C_. 
 
 Auf der anderen Seite kann nichts kompliziertes eingebracht werden, weil es die _Programmierung_ nicht zulässt und ein simples Schaltprogramm ist evtl. für den Anwendungsfall zu langsam, weil es über den internen Interpreter läuft. Die maximale Schaltfrequenz ist von der Zykluszeit des Schaltprogramms abhängig und die liegt laut Handbuch für die Transistor-Ausgänge bei 10Hz (was vergleichsweise langsam ist). Auch eigene Funktionsbausteine können bei einer _LOGO!_ der Bauart __0BA5__ nicht selbst erstellt werden. 
 
