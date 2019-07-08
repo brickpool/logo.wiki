@@ -1,8 +1,8 @@
 # DTE-Interface for connecting the LOGO! PC cable
 
-Rev. Af
+Rev. Ag
 
-March 2018
+July 2019
 
 ## Compact RS232 to TTL Converter with Male DB9
 
@@ -31,7 +31,7 @@ Pin | Name | Signal | Color (see above)
 4 | VCC | Voltage 5V | black
 6 | RTS | Request to Send | white 1)
 
-__Note:__ 1) Pin 1 and 6 have to be bridged to power the electronics in the PC cable. 
+__Note:__ 1) Pin 1 and 6 have to be bridged to power the electronics in the PC cable. The system connected with the LOGO! cable must be able to supply at least 5 mA current through these Pins of its RS232 interface.
 
 ![alt text][PinAssignment]
 >Figure _PIN Layout_ of the board
