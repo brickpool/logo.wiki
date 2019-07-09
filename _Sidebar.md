@@ -6,3 +6,4 @@
 * Miscellaneous
   * [DTE Interface (en)](DTE-Interface)
   * [IoT LOGO! Gateway (de)](ESP8266)
+  * [Bewässerungssteuerung (de)](Steuerung)
