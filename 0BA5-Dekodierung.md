@@ -6,13 +6,13 @@ Ausgabe Aw
 Juli 2019
 
 ## Vorwort
-Dieses Handbuch beschreibt die Interna einer _LOGO!_ Kleinsteuerung Version __0BA5__, um unter Nutzung der PG-Schnittstelle darauf zuzugreifen. Die PG-Schnittstelle verwendet hierzu ein nicht dokumentiertes Protokoll zum Programm laden, lesen und zur Diagnose. 
+Dieses Handbuch beschreibt die Interna einer _LOGO!_ Kleinsteuerung Version **0BA5**, um unter Nutzung der PG-Schnittstelle darauf zuzugreifen. Die PG-Schnittstelle verwendet hierzu ein nicht dokumentiertes Protokoll zum Programm laden, lesen und zur Diagnose. 
 
-Die hier beschriebenen Informationen und Beispiele sind unverbindlich und dienen der allgemeinen Verständnis über Aufbau, Adressierung und Anwendung der Systeminterna. Die eigene Kleinsteuerung kann sich hiervon unterscheiden. 
+Die hier beschriebenen Informationen und Beispiele sind unverbindlich und dienen dem allgemeinen Verständnis über Aufbau, Adressierung und Anwendung der Systeminterna. Die eigene Kleinsteuerung kann sich hiervon unterscheiden. 
 
 Für einen ordnungsgemäßen Betrieb ist der Benutzer selbst verantwortlich. Verweisen möchte ich auf die jeweils gültigen Handbücher und Vorgaben und systembezogenen Installationsvorschriften vom Hersteller.
 
-_Siemens_ und _LOGO!_ sind eingetragene Marken der Siemens AG.
+_Siemens_ und _LOGO!_ sind eingetragene Marken der **Siemens AG**.
 
 ## Verwendete oder weiterführende Publikationen
 Wertvolle Informationen finden Sie in den folgenden Veröffentlichungen:
@@ -21,7 +21,7 @@ Wertvolle Informationen finden Sie in den folgenden Veröffentlichungen:
   * [Translation Method of Ladder Diagram on PLC with Application to an Manufacturing Process](http://www.google.de/search?q=A+Translation+Method+of+Ladder+Diagram+on+PLC+with+Application+to+an+Manufacturing+Process) von Hyung Seok Kim und weiteren Autoren
 
 Einzelheiten zum _LOGO!_-Adresslayout finden Sie in den folgenden Veröffentlichungen:
-  * neiseng @ [https://www.amobbs.com](https://www.amobbs.com/thread-3705429-1-1.html "Siemens LOGO! Pictures") dekodierte den Datenadressraum einer __0BA5__ (@post 42)
+  * neiseng @ [https://www.amobbs.com](https://www.amobbs.com/thread-3705429-1-1.html "Siemens LOGO! Pictures") dekodierte den Datenadressraum einer **0BA5** (@post 42)
 
 Einzelheiten zum _LOGO!-P-Bus_ finden Sie in den folgenden Veröffentlichungen:
   * [http://www.mikrocontroller.net](http://www.mikrocontroller.net/articles/Siemens_Logo)
@@ -43,7 +43,7 @@ Einzelheiten zum _LOGO!-P-Bus_ finden Sie in den folgenden Veröffentlichungen:
     * [Textfeld](#0800)
     * [Ident und Firmware Version](#1F02)
     * [Passwort vorhanden](#48FF)
-    * [Echtzeituhr](#FB00)
+    * [Hardware-Uhr](#FB00)
   * [Kapitel 3 - Klemmenspeicher](#Kapitel3)
     * [Konstanten und Klemmen - Co](#Co)
     * [Verweis auf Ausgänge, Merker](#0C00)
@@ -85,7 +85,7 @@ Einzelheiten zum _LOGO!-P-Bus_ finden Sie in den folgenden Veröffentlichungen:
 # <a name="Kapitel1"></a>Kapitel 1 - Architektur
 
 ## Systemarchitektur
-Das _LOGO!_ Basismodul ist das Herzstück. In dem Basismodul wird das Schaltprogramm sequentiell und zyklisch abgearbeitet, sowie alle logischen Funktionen ausgeführt. Das Basismodul besitzt neben den installierten Ein-/Ausgängen (_I_/_Q_) eine Verbindungsschnittstelle zum Programmiergerät (_PC/PG_) und eine BUS-Erweiterung, um angeschlossenen Erweiterungsmodulen zu kommunizieren. 
+Das _LOGO!_ Basismodul ist das "Herzstück". In dem Basismodul wird das Schaltprogramm sequentiell und zyklisch abgearbeitet, sowie alle logischen Funktionen ausgeführt. Das Basismodul besitzt neben den installierten Ein-/Ausgängen (_I_/_Q_) eine Verbindungsschnittstelle zum Programmiergerät (_PC/PG_) und eine BUS-Erweiterung, um angeschlossenen Erweiterungsmodulen zu kommunizieren. 
 
 Innerhalb des Basismoduls sind verschiedene Systembereiche untergebracht, damit die verschieden Vorgänge ablaufen können. Im folgenden Bild ist der Aufbau schematisch dargestellt.
 ```
@@ -213,29 +213,29 @@ Für diese Systembereiche sind eigene Speicherbereiche vorhanden, in denen die S
 Die Zustände der Eingänge und Ausgänge werden in den Speicherbereichen _PE_ und _PA_ gespeichert. Auf diese Daten wird während der Programmbearbeitung zugegriffen. 
 
 ```
-   :                           :
-   o---------------------------o
-   |    I1-I24/AI1-8 => PE     |
-   |...........................|
-   | Eingänge lesen und Werte  |  
-   | in das "Prozessabbild der |
-   | Eingänge" (PE) schreiben  |
-   o---------------------------o
-   :                           :
-   :                           :
-   o---------------------------o
-   |    PA => Q1-16/AQ1-2      |
-   |...........................|
-   | Ausgänge setzen anhand    |
-   | der Werte vom "Prozess-   |
-   | abbild der Ausgänge" (PA) |
-   o---------------------------o
-   :                           :
+  :                           :
+  o---------------------------o
+  |    I1-I24/AI1-8 => PE     |
+  |...........................|
+  | Eingänge lesen und Werte  |
+  | in das "Prozessabbild der |
+  | Eingänge" (PE) schreiben  |
+  o---------------------------o
+  :                           :
+  :                           :
+  o---------------------------o
+  |    PA => Q1-16/AQ1-2      |
+  |...........................|
+  | Ausgänge setzen anhand    |
+  | der Werte vom "Prozess-   |
+  | abbild der Ausgänge" (PA) |
+  o---------------------------o
+  :                           :
 ```
 >Abb: Schema _PE_ und _PA_ im Programmzyklus
 
 ### Programmierschnittstelle (PG)
-Die _LOGO!_ Kleinsteuerung besitzt eine PG-Schnittstelle, um die Verbindung zum Programmiergerät bzw. PC herzustellen. Im Betriebszustand _STOP_ kann über die Schnittstelle das Schaltprogramm zwischen PC und Basismodul (und umgekehrt) übertragen werden, sowie Parameter (Echtzeituhr, Displayanzeige, Passwort, Programmname) gesetzt werden. Im Betriebszustand _RUN_ können mittels der _Online-Test_-Funktion aktuelle Werte (Eingänge, Ausgänge, Zustände, Zeiten, Zähler etc.) ausgelesen werden. Die Schnittstelle dient leider nicht zum Anschluss von Erweiterungsbaugruppen oder Bedien- und Beobachtungsgeräten wie bei einer Standard SPS. 
+Die _LOGO!_ Kleinsteuerung besitzt eine PG-Schnittstelle, um die Verbindung zum Programmiergerät bzw. PC herzustellen. Im Betriebszustand _STOP_ kann über die Schnittstelle das Schaltprogramm zwischen PC und Basismodul (und umgekehrt) übertragen, sowie Parameter (Hardware-Uhr, Displayanzeige, Passwort, Programmname) gesetzt werden. Im Betriebszustand _RUN_ können mittels der _Online-Test_-Funktion aktuelle Werte (Eingänge, Ausgänge, Zustände, Zeiten, Zähler etc.) ausgelesen werden. Die Schnittstelle dient leider nicht zum Anschluss von Erweiterungsbaugruppen oder Bedien- und Beobachtungsgeräten, wie bei einer Standard SPS. 
 
 _N_ nicht unterstützt, _R_ lesen unterstützt, _W_ schreiben unterstützt
 
@@ -251,7 +251,7 @@ Schaltprogramm        | N     | R/W
 Parameter             | N     | R/W
 Ident Nummer          | R     | R
 Firmware              | N     | R
-Echtzeituhr           | N     | R/W
+Hardware-Uhr          | N     | R/W
 Blocksignalzustand    | R     | N
 Digitaleingänge _I_   | R     | N
 Digitalausgänge _Q_   | R     | N
@@ -293,7 +293,7 @@ Beim _P-Bus_ handelt es sich um einen seriellen Bus, dem Serial Peripheral Inter
 
 Der _P-Bus_ hat sechs Anschlüsse, nutzt aber nur drei Steuerleitungen für die synchrone Kommunikation zwischen Basismodul (Master) und Erweiterungsmodul (Slave): Zwei Signalleitungen übertragen die Signale "Master Output, Slave Input" (MOSI) und "Master Input, Slave Output" (MISO), die dritte Signalleitung ist für das Taktsignal der Slaves (SCK). Zwei weitere Leitungen werden für die Spannungsversorgung (VCC und GND) genutzt und es existiert eine zusätzliche Leitung für Masse (GND).
 
-Das Taktsignal wird im Basismodul generiert und an alle Erweiterungsmodule geführt. Die Taktfrequenz beträgt bei einer __0BA5__ 250kHz (spätere Versionen nutzen Taktraten bis zu einem Megahertz, bspw. __0BA8__). Über die MOSI-Leitung wird das Ausgangssignal des Basismoduls zu den Erweiterungsmodulen geführt und über die MISO-Leitung das Ausgangssignal eines Erweiterungsmodul zurück zum Basismodul. 
+Das Taktsignal wird im Basismodul generiert und an alle Erweiterungsmodule geführt. Die Taktfrequenz beträgt bei einer **0BA5** 250kHz (spätere Versionen nutzen Taktraten bis zu einem Megahertz, bspw. **0BA8**). Über die MOSI-Leitung wird das Ausgangssignal des Basismoduls zu den Erweiterungsmodulen geführt und über die MISO-Leitung das Ausgangssignal eines Erweiterungsmodul zurück zum Basismodul. 
 
 Hinsichtlich der Spannungsklassen gelten Regeln, die beim Verbinden mit dem _P-Bus_ beachtet werden müssen! Detaillierte Informationen zur Integration der Erweiterungs- bzw. Kommunikationsmodule (Einbaureihenfolge etc.) finden sich im _LOGO!_ Handbuch. 
 
@@ -329,7 +329,7 @@ L+ o--|Fuse|---|___|--+--------+----|>|----+--------+--------+--o
 ### Eingangsschaltkreise
 Allgemeine Beschreibung für Eingangsschaltkreise nach IEC 61131-2 _Input Types 1, 2, 3_ findet sich bei [Beckhoff](http://ftp.beckhoff.com/download/document/Application_Notes/DK9221-0909-0008.pdf). 
 
-_LOGO!_ Variante mit __12/24__ bzw. __24__ in der Typenbezeichnung: 
+_LOGO!_ Variante mit **12/24** bzw. **24** in der Typenbezeichnung:
 
 ```
       ....
@@ -347,7 +347,7 @@ _LOGO!_ Variante mit __12/24__ bzw. __24__ in der Typenbezeichnung:
 ```
 >Abb: Eingangsbeschaltung 12/24V DC
 
-_LOGO!_ Variante mit __230__ in der Typenbezeichnung: 
+_LOGO!_ Variante mit **230** in der Typenbezeichnung:
 
 ```
       ....
@@ -368,7 +368,7 @@ _LOGO!_ Variante mit __230__ in der Typenbezeichnung:
 
 
 ### Relais-Ausgang
-An die Ausgänge können verschiedene Lasten angeschlossen werden, z.B. Lampen, Leuchtstoffröhren, Motoren, Schütze usw. Siehe folgend die Eigenschaften der an die _LOGO!_ Variante mit Relaisausgang (Typenbezeichnung mit Buchstabe __R__) angeschlossenen Lasten:
+An die Ausgänge können verschiedene Lasten angeschlossen werden, z.B. Lampen, Leuchtstoffröhren, Motoren, Schütze usw. Siehe folgend die Eigenschaften der an die _LOGO!_ Variante mit Relaisausgang (Typenbezeichnung mit Buchstabe **R**) angeschlossenen Lasten:
 
 Spannung AC | ohmsche Last | induktive Last \*
 ------------|--------------|------------------
@@ -408,9 +408,9 @@ Das Relais schaltet ein, wenn der zugehörige Microcontrollerausgang _high_ ist.
 >Abb: Relais-Ausgang
 
 ### Transistor-Ausgang
-_LOGO!_ Varianten mit _Transistorausgängen_ (Buchstabe __R__ in der Typenbezeichnung fehlt) sind kurzschluss- und überlastfest. Der Ausgang ist P-schaltend, kann einen maximalen Ausgangsstrom von 0,3 A schalten und besitzt eine Kurzschlussstrombegrenzung von ca. 1 A. Zum Einsatz kommt ein Infineon Leistungs-MOSFET mit Ladungspumpe und stromgesteuertem Eingang vom Typ TS4140. Eine getrennte Einspeisung der Lastspannung ist nicht vorgesehen. 
+_LOGO!_ Varianten mit _Transistorausgängen_ (Buchstabe **R** in der Typenbezeichnung fehlt) sind kurzschluss- und überlastfest. Der Ausgang ist P-schaltend, kann einen maximalen Ausgangsstrom von 0,3 A schalten und besitzt eine Kurzschlussstrombegrenzung von ca. 1 A. Zum Einsatz kommt ein Infineon Leistungs-MOSFET mit Ladungspumpe und stromgesteuertem Eingang vom Typ TS4140. Eine getrennte Einspeisung der Lastspannung ist nicht vorgesehen. 
 
-__Hinweis:__ Beim Einschalten der _LOGO!_ Variante mit _Transistorausgang_ wird ca. 50 Mikrosekunden lang das Signal `1` an die Digitalausgänge gesendet. Eine Parallelschaltung von Ausgängen zur Leistungserhöhung ist nicht zulässig. 
+**Hinweis:** Beim Einschalten der _LOGO!_ Variante mit _Transistorausgang_ wird ca. 50 Mikrosekunden lang das Signal `1` an die Digitalausgänge gesendet. Eine Parallelschaltung von Ausgängen zur Leistungserhöhung ist nicht zulässig. 
 
 Bauteile
 * 4A SMD-Sicherung OMF-125
@@ -492,7 +492,7 @@ Im Arbeitsspeicher werden die ablaufrelevanten Programm- und Datenbausteine sowi
 Der Systemspeicher ist ein flüchtiger Speicher (_RAM_) und in Operandenbereiche aufgeteilt. Im Systemspeicher werden die Zustände der Eingänge und Ausgänge über das Prozessabbild (_PE_ und _PA_), die Zeiten (_T_), Zähler (_C_), Merker (_M_) und der Stack und Statusdaten gespeichert. Während eine Programzyklus werden auf die Daten im Systemspeicher zugegriffen und Programmzustände aktualisiert (3). 
 
 ### Adressierung
-_LOGO!_ __0BA5__ nutzt eine 16-Bit-Adressierung. Vereinfacht dargestellt bedeutet dies, dass die Speicherarchitektur so ausgelegt ist, dass jede Speicherstelle durch einen 16Bit-Zeiger (also 2 Byte) direkt adressiert werden kann. Die _LOGO!_ Kleinsteuerung __0BA5__ nutzt teilweise eine Segmentierung, sodass auch 8Bit-Zeiger (Verweise) zu Anwendung kommen, um eine Speicherstelle zu adressieren. 
+_LOGO!_ **0BA5** nutzt eine 16-Bit-Adressierung. Vereinfacht dargestellt bedeutet dies, dass die Speicherarchitektur so ausgelegt ist, dass jede Speicherstelle durch einen 16Bit-Zeiger (also 2 Byte) direkt adressiert werden kann. Die _LOGO!_ Kleinsteuerung **0BA5** nutzt teilweise eine Segmentierung, sodass auch 8Bit-Zeiger (Verweise) zu Anwendung kommen, um eine Speicherstelle zu adressieren. 
 
 ### Speichereinheit
 Die kleinste adressierbare Einheit (Speicherstelle) ist ein Byte. Diese besteht aus 8 Bits und der Inhalt wird hier mit zwei hexadezimalen Ziffern angegeben, wobei jede Ziffer für 4 Bits entsprechend einem Halb-Byte steht. Das Halb-Byte wird in dieser Dokumentation teilweise auch als [Nibble](#http://de.wikipedia.org/wiki/Nibble) bezeichnet. Ein Nibble umfasst eine Datenmenge von 4 Bits. 
@@ -526,7 +526,7 @@ Beispiel:
 >Abb: Byte-Reihenfolge im Speicher bei Little-Endian
 
 ## <a name="Adresslayout"></a>Adressübersicht
-Das folgende Adresslayout ist ein Abbild des dekodierten Ladespeichers einer _LOGO!_ __0BA5__. Auf den Ladespeicher kann (bis auf wenige Ausnahmen) nur im Betriebszustand _STOP_ zugegriffen werden. 
+Das folgende Adresslayout ist ein Abbild des dekodierten Ladespeichers einer _LOGO!_ **0BA5**. Auf den Ladespeicher kann (bis auf wenige Ausnahmen) nur im Betriebszustand _STOP_ zugegriffen werden. 
 
 ### Parameter
 | Beispiel    | Adresse              | Länge |   |                                                          |
@@ -573,7 +573,7 @@ Das folgende Adresslayout ist ein Abbild des dekodierten Ladespeichers einer _LO
 | 02 1F 02    | [1F02](#1F02)        | 1     | R | Ident Nummer          |
 | 02 1F 03    | [1F03](#1F02) - 1F08 | 5     | R | Revision der Firmware |
 
-### Systemfunktion Echtzeituhr, S/W
+### Systemfunktion Hardware-Uhr, S/W
 | Beispiel    | Adresse       | Länge |   |                         |
 |-------------|---------------|-------|---|-------------------------|
 |             | 4100          | 1     | W |                         |
@@ -589,13 +589,13 @@ Das folgende Adresslayout ist ein Abbild des dekodierten Ladespeichers einer _LO
 | 01 48 00 00 | 4800          | 1     | W |                                            |
 | 02 48 FF    | [48FF](#48FF) | 1     | R | Passwort vorhanden?                        |
 
-### Parameter Echtzeituhr
-| Beispiel    | Adresse              | Länge |   |                                           |
-|-------------|----------------------|-------|---|-------------------------------------------|
-| 02 FB 00    | [FB00](#FB00) - FB05 | 6     |   | Echtzeituhr, Sommer-/Winterzeitumstellung |
+### Parameter Hardware-Uhr
+| Beispiel    | Adresse              | Länge |   |                                            |
+|-------------|----------------------|-------|---|--------------------------------------------|
+| 02 FB 00    | [FB00](#FB00) - FB05 | 6     |   | Hardware-Uhr, Sommer-/Winterzeitumstellung |
 
 
-__Hinweis:__
+**Hinweis:**
 Maximaler Bereich = 0E 20 08 98 Adr. 0E20 - 16B8
 
 ----------
@@ -703,7 +703,7 @@ Folgend die Schematische Darstellung der Adressverweis auf die Programmzeilenspe
 ```
 >Abb: Adressverweis Blocknamen
 
-__Hinweis:__ Es können maximal 64 Blöcke einen Blocknamen erhalten.
+**Hinweis:** Es können maximal 64 Blöcke einen Blocknamen erhalten.
 
 Beispiel:
 ```
@@ -880,7 +880,7 @@ Read Byte | HEX | DEC | ASCII
 Firmware = V2.02.02
 
 ## <a name="48FF"></a>Passwort vorhanden
-_LOGO!_ __0BA5__ bietet einen Passwortschutz, um den Zugriff auf das Schaltprogramm einzuschränken. Durch das Einrichten eines Passworts kann nur nach Eingabe eines Passwortes auf das Schaltprogramm und bestimmte Parameter zugegriffen werden. Ohne Passwort ist der uneingeschränkte Zugriff auf die _LOGO!_ Ressourcen möglich.
+_LOGO!_ **0BA5** bietet einen Passwortschutz, um den Zugriff auf das Schaltprogramm einzuschränken. Durch das Einrichten eines Passworts kann nur nach Eingabe eines Passwortes auf das Schaltprogramm und bestimmte Parameter zugegriffen werden. Ohne Passwort ist der uneingeschränkte Zugriff auf die _LOGO!_ Ressourcen möglich.
 
 Das Passwort hat eine Länge von 10 Zeichen. Groß- und Kleinschreibung spielt beim Passwort keine Rolle, da das Passwort in Großbuchstaben abgespeichert wird. Das Passwort ist ein Parameter (vergl. _S7_ Systemdatenbaustein) und wird beim Übertragen des Schaltprogramms auf die _LOGO!_ ebenfalls übertragen und dort gespeichert. 
 
@@ -901,18 +901,20 @@ Read Byte | Wert | Beschreibung
 ### Passwort R/W
 Ein Schaltprogramm mit Passwort sollte geschützt bleiben. Das Knacken eines Passwortes ist nicht Zielsetzung dieser Beschreibung, daher sind die Systemfunktionen und Befehlsfolgen für das Auslesen und Setzen des Passwortes hier nicht beschrieben. 
 
-## <a name="FB00"></a>Echtzeituhr, S/W
-Alle Datums- und Zeitwerte sind Bytewerte. Die Echtzeituhr (RTC) startet nach längerem Stromausfall oder nach Speicherverlust mit folgendem Datum und folgender Zeit:
+## <a name="FB00"></a>Hardware-Uhr, S/W
+Nur die C-Varianten (_LOGO!_ RC bzw. RCo) besitzen eine Hardware-Uhr. Auf der Platine sitzt hierfür ein RTC-8564JE. Die Genauigkeit der Uhr in _LOGO!_ ist stark von der Umgebungstemperatur abhängig. Die angegebene Abweichung beträgt +/-5 Sek pro Tag bei konstant 25 °C Umgebungstemperatur. Schwankt die Temperatur, können höhere Abweichungen auftreten. 
+
+Nach längerem Stromausfall (mehr als 80 Stunden) oder nach Speicherverlust steht die Hardware-Uhr auf einen festen Wert. Die Uhranzeige blinkt und das Datum, die Zeit und der Wochentag verbleiben auf:
 - Datum: `01-Jan-2003`
 - Zeit: `00:00:00`
 - Wochentag: Sonntag
 
-__Hinweis:__ _LOGO!_ prüft nicht, ob der Wochentag mit dem Datum übereinstimmt.
+**Hinweis:** _LOGO!_ prüft nicht, ob der Wochentag mit dem Datum übereinstimmt.
 
-Im LOGO! kann eine automatische Sommer-/Winterzeitumstellung (S/W) aktivieren werden. Zusätzlich können Beginn und Ende der Sommerzeit parametrisiert werden. Entweder über vordefinierte Profile (EU, UK, US, AUS, AUS-TAS, NZ) und manuell. Die Profile haben einen Zeitunterscheid von 60 Minuten. Bei der manuellen Eingabe kann eine minutengenaue Angabe von bis zu 180 Minuten hinterlegt werden. 
+Im LOGO! kann eine automatische Sommer-/Winterzeitumstellung (S/W) aktivieren werden. Zusätzlich können Beginn und Ende der Sommerzeit parametrisiert werden. Entweder über vordefinierte Profile (EU, UK, US, AUS, AUS-TAS, NZ) oder manuell. Die Profile haben einen Zeitunterscheid von 60 Minuten. Bei der manuellen Eingabe kann eine minutengenaue Angabe von bis zu 180 Minuten hinterlegt werden. 
 
 ### Übergabespeicher
-Die jeweilige Systemfunktion (SFC) für die Echtzeituhr und Sommer/Winterzeitumstellung wird über einen Schreibbefehl unter Angabe eines Parameters (1 Byte) auf eine vordefinierte Adresse (_PC->LOGO_: `4300`,`4301` / _LOGO->PC_: `4400`,`4401`) aufgerufen. Die Werte der Echtzeituhr bzw. die S/W-Parameter werden in einem dafür reservierten Speicherbereich zwischen dem Programmiergerät (_PG/PC_) und den internen _LOGO!_ Ressourcen ausgetauscht (sog. Übergabespeicher).
+Die jeweilige Systemfunktion (SFC) für die Hardware-Uhr und Sommer-/Winterzeitumstellung wird über einen Schreibbefehl unter Angabe eines Parameters (1 Byte) auf eine vordefinierte Adresse (_PC->LOGO_: `4300`,`4301` / _LOGO->PC_: `4400`,`4401`) aufgerufen. Die Werte der Hardware-Uhr bzw. die S/W-Parameter werden in einem dafür reservierten Speicherbereich zwischen dem Programmiergerät (_PG/PC_) und den internen _LOGO!_ Ressourcen ausgetauscht (sogenannter Übergabespeicher).
 
 Speicherbereich: `FB00`, 6*1 Byte
 
@@ -924,7 +926,7 @@ FB02    | Jahr           | Ende Tag
 FB03    | Minuten        | Beginn Monat
 FB04    | Stunden        | Beginn Tag
 FB05    | Wochentag \**) | Zeitverschiebung
->Tab: Übergabespeicher von Echtzeituhr und Sommer/Winterzeitumstellung
+>Tab: Übergabespeicher von Hardware-Uhr und Sommer-/Winterzeitumstellung
 
 \*) 0=deaktiviert<br />
 \**) 1=Sonntag, 7=Samstag
@@ -943,21 +945,21 @@ Wert | Länderauswahl
 
 \*) `FB01..FB05` hat benutzerdefinierte Daten und Uhrzeiten für die Umstellung
 
-### Echtzeituhr auslesen (LOGO->PC)
-Die Systemfunktion _Echtzeituhr lesen_ (Byte `00` an Adresse `4400` schreiben) liest die aktuelle Uhrzeit und das aktuelle Datum aus der Hardware-Uhr und lädt die Werte in einen 6-Byte-Übergabespeicher, welcher an Adresse `FB00` beginnt.
+### Hardware-Uhr auslesen (LOGO->PC)
+Die Systemfunktion _Hardware-Uhr lesen_ (Byte `00` an Adresse `4400` schreiben) liest die aktuelle Uhrzeit und das aktuelle Datum aus der Hardware-Uhr und lädt die Werte in einen 6-Byte-Übergabespeicher, welcher an Adresse `FB00` beginnt. Alle Datums- und Zeitwerte sind Bytewerte. 
 
 Befehlsfolge:
 ```
-send> 01 44 00 00     // Werte der Echtzeituhr laden
+send> 01 44 00 00     // Werte der Hardware-Uhr laden
 recv< 06              // OK
 send> 02 FB XX        // XX = [00-05]
 recv< 06 03 FB XX YY  // YY = Wert
 ```
 
-__Hinweis:__ Der Befehl ist nicht erfolgreich, sofern _LOGO!_ nicht mit einer Echtzeituhr ausgestattet ist (`6ED1052-xCC00-0BA5`).
+**Hinweis:** Der Befehl ist nicht erfolgreich, sofern _LOGO!_ nicht mit einer Hardware-Uhr ausgestattet ist (`6ED1052-xCC00-0BA5`).
 
-### Echtzeituhr setzen (PC->LOGO)
-Die Systemfunktion _Echtzeituhr setzen_ (Byte `00` an Adresse `4300` schreiben) schreibt die aktuelle Uhrzeit und das aktuelle Datum der Hardware-Uhr in den 6-Byte-Übergabespeicher (Adresse `FB00..FB05`).
+### Hardware-Uhr setzen (PC->LOGO)
+Die Systemfunktion _Hardware-Uhr setzen_ (Byte `00` an Adresse `4300` schreiben) schreibt die aktuelle Uhrzeit und das aktuelle Datum der Hardware-Uhr in den 6-Byte-Übergabespeicher (Adresse `FB00..FB05`).
 
 Befehlsfolge:
 ```
@@ -973,11 +975,11 @@ send> 01 FB 04 0C     // Stunden = 12
 recv< 06              // OK
 send> 01 FB 05 01     // Wochentag = 01 (Sonntag)
 recv< 06              // OK
-send> 01 43 00 00     // Werte in Echtzeituhr übernehmen
+send> 01 43 00 00     // Werte in Hardware-Uhr übernehmen
 recv< 06              // OK
 ```
 
-__Hinweis:__ Der Befehl ist nicht erfolgreich, sofern _LOGO!_ nicht mit einer Echtzeituhr ausgestattet ist (6ED1052-xCC00-0BA5).
+**Hinweis:** Der Befehl ist nicht erfolgreich, sofern _LOGO!_ nicht mit einer Hardware-Uhr ausgestattet ist (6ED1052-xCC00-0BA5).
 
 ### Sommer-/Winterzeitumstellung auslesen (LOGO->PC)
 Die Systemfunktion _S/W-Umstellung lesen_  (Byte `00` an Adresse `4401` schreiben) liest die Werte für die Sommer-/Winterzeitumstellung aus der Hardware-Uhr und lädt diese in den Übergabespeicher (Adresse `FB00..FB05`).
@@ -1519,7 +1521,7 @@ Datenbyte 22:    52 & 03 = xxxx xx10 // B129: Q = 0; B130: Q = 1
 ## <a name="0C14"></a>Verweis auf Blöcke
 Zeiger auf die Blöcke im Programmzeilenspeicher `0EE8`. Jeweils ein 16bit-Zeiger (ungleich `FFFF`) zeigt auf ein Block. Ein Block ist eine Funktion, die Eingangsinformationen in Ausgangsinformationen umsetzt. Die Länge eine Blocks im Programmzeilenspeicher ist variabel.
 
-Die Größe beträgt 260 Bytes (__0BA5__ hat maximal 130 Blöcke und der Zeiger eines Funktionsblocks belegt 2 Bytes: 260/2 = 130).
+Die Größe beträgt 260 Bytes (**0BA5** hat maximal 130 Blöcke und der Zeiger eines Funktionsblocks belegt 2 Bytes: 260/2 = 130).
 
 Speicherbereich: `0C14..0D18` (130*2 Bytes).
 
@@ -1612,7 +1614,7 @@ Speicherbedarf: 12 -- 12 -- 20 --- 8 -- 12 --
 ```
 
 ## <a name="GF"></a>Grundfunktionen - GF
-Grundfunktionen sind einfache Grundverknüpfungsglieder der boolschen Algebra. Die Grundfunktionen verfügen bei einer __0BA5__ über drei Eingänge (hiervon ausgenommen ist die Grundfunktion NOT). 
+Grundfunktionen sind einfache Grundverknüpfungsglieder der boolschen Algebra. Die Grundfunktionen verfügen bei einer **0BA5** über drei Eingänge (hiervon ausgenommen ist die Grundfunktion NOT). 
 
 HEX        | BIN       | RAM (Bytes) | Bezeichnung der Grundfunktion
 -----------|-----------|-------------|------------------------------
@@ -1957,7 +1959,7 @@ Beispiel:
 ```
 
 ### Zähler
-_LOGO!_ __0BA5__ verfügt nur über eine Art von Zähler, welcher an einem Zähleingang die steigenden Flanken zählt. Der Zähler zählt sowohl vorwärts als auch rückwärts. Der Zählerwert ist eine 32Bit Ganzzahl vom Datentyp _VD_ und wird ohne Vorzeichen gespeichert. Der gültige Wertebereich des Zählers liegt zwischen 0...999999.
+_LOGO!_ **0BA5** verfügt nur über eine Art von Zähler, welcher an einem Zähleingang die steigenden Flanken zählt. Der Zähler zählt sowohl vorwärts als auch rückwärts. Der Zählerwert ist eine 32Bit Ganzzahl vom Datentyp _VD_ und wird ohne Vorzeichen gespeichert. Der gültige Wertebereich des Zählers liegt zwischen 0...999999.
 
 Darstellungsformat:
 ```
@@ -2214,7 +2216,7 @@ Der Ausgang _Q_ wird über drei parametrierbares Ein- und Ausschaltzeiten (Einst
 ![alt text][Wochenschaltuhr]
 >Abb: Dialog _Wochenschaltuhr_
 
-__Hinweis:__ Da die _LOGO!_ Kleinsteuerung Typ 24/24o keine Uhr besitzt, ist die Wochenschaltuhr bei dieser Variante nicht nutzbar. 
+**Hinweis:** Da die _LOGO!_ Kleinsteuerung Typ 24/24o keine Uhr besitzt, ist die Wochenschaltuhr bei dieser Variante nicht nutzbar. 
 
 RAM/Rem/Online: 20/-/5
 
@@ -2829,7 +2831,7 @@ PI-Regler                         | SP, Mq, KC, TI, Min, Max, A, B, PV, AQ  | 10
 ### Mögliche Anwendung
 Über den Blocknamen könnten bis zu 64 Parameter einem Variablenspeicher ähnlich __0BA7__ zugeordnet werden. Die obige Tabelle zeigt neben den erfassbaren Variablen und Block-Parametern auch den zugehörigen Datentyp für eine mögliche Anwendung mit einem Variablenspeicher (VM Adressbereich 0 bis 850 bei Adresstyp VB). 
 
-Im Folgenden die VM-Adressierung mit zugehörigem Datentyp nach __0BA7__:
+Im Folgenden die VM-Adressierung mit zugehörigem Datentyp nach **0BA7**:
 ```
 V B 100
 | | '--- Adresse des Byte
@@ -2866,8 +2868,8 @@ MSB                                                             LSB
 
 # Anhang
 
-## <a name="Ressourcen"></a>__0BA5__ Ressourcen
-Dieses Handbuch beschreibt ausschließlich das _LOGO!_ Gerät in der Version __0BA5__. Die folgend genannten Ressourcen dienen der Vergleichbarkeit:
+## <a name="Ressourcen"></a>**0BA5** Ressourcen
+Dieses Handbuch beschreibt ausschließlich das _LOGO!_ Gerät in der Version **0BA5**. Die folgend genannten Ressourcen dienen der Vergleichbarkeit:
 - Funktionsblöcke: 130
 - Rem: 60
 - Digitaleingänge: 24
@@ -2887,7 +2889,7 @@ Dieses Handbuch beschreibt ausschließlich das _LOGO!_ Gerät in der Version __0
 
 Alle _LOGO!_ haben 8 digitale Eingänge _I_ und 4 digitale Ausgänge _Q_. Bei den Gleichspannungsversionen können bis zu 4 der Eingänge als 0..10V Analogeingang _AI_ verwendet werden. Alles weitere wird über Erweiterungsmodule realisiert. 
 
-Übersicht der Bestellnummern der __0BA5__ Hardware:
+Übersicht der Bestellnummern der **0BA5** Hardware:
 
 Variante | Bezeichnung          | Bestellnummer       | SIPLUS-Typ \**
 ---------|----------------------|---------------------|-------------------------
@@ -2895,14 +2897,14 @@ Basic    | _LOGO!_ 12/24RC \*   | 6ED1 052-1MD00-0BA5 | 6AG1 052-1MD00-2BA5
 Basic    | _LOGO!_ 24 \*        | 6ED1 052-1CC00-0BA5 | 6AG1 052-1CC00-2BA5
 Basic    | _LOGO!_ 24RC (AC)    | 6ED1 052-1HB00-0BA5 | 6AG1 052-1HB00-2BA5
 Basic    | _LOGO!_ 230RC (AC)   | 6ED1 052-1FB00-0BA5 | 6AG1 052-1FB00-2BA5
-Pure     | _LOGO!_ 12/24 RCo \* | 6ED1 052-2MD00-0BA5 | 6AG1 052-2MD00-2BA5/2BY5
+Pure     | _LOGO!_ 12/24RCo \*  | 6ED1 052-2MD00-0BA5 | 6AG1 052-2MD00-2BA5/2BY5
 Pure     | _LOGO!_ 24o \*       | 6ED1 052-2CC00-0BA5 | 6AG1 052-2CC00-2BA5/2BY5
-Pure     | _LOGO!_ 24 RCo (AC)  | 6ED1 052-2HB00-0BA5 | 6AG1 052-2HB00-2BA5/2BY5
-Pure     | _LOGO!_ 230 RCo      | 6ED1 052-2FB00-0BA5 | 6AG1 052-2FB00-0BA5/2BY5
->Tab: __0BA5__ Bestellnummern
+Pure     | _LOGO!_ 24RCo (AC)   | 6ED1 052-2HB00-0BA5 | 6AG1 052-2HB00-2BA5/2BY5
+Pure     | _LOGO!_ 230RCo       | 6ED1 052-2FB00-0BA5 | 6AG1 052-2FB00-0BA5/2BY5
+>Tab: **0BA5** Bestellnummern
 
 \*: zusätzlich mit Analogeingängen<br />
-\**: _LOGO!_ Steuerung für den Einsatz unter erschwerten Umgebungsbedingungen mit erweitertem Temperaturbereich von -25°C (__2BA5__) / -40 °C (__2BY5__) bis +70 °C. 
+\**: _LOGO!_ Steuerung für den Einsatz unter erschwerten Umgebungsbedingungen mit erweitertem Temperaturbereich von -25°C (**2BA5**) / -40 °C (**2BY5**) bis +70 °C. 
 
 
 
