@@ -5,7 +5,7 @@ Informations about the LOGO! __0BA5__ are described in a seperate document:
 
 All information about the protocols are described in separate documents:
 * [LOGO! PG Protocol Reference Guide (en)](PG-Protocol)
-* LOGO! TD Protokoll Referenz Handbuch (de)(withdrawn document)
+* [LOGO! TD Protokoll Referenz Handbuch (de)](TD-Protokoll)
 
 The documentation of the API are located in main repository: 
 * [LOGO! Library Reference Manual (en)](http://github.com/brickpool/logo/blob/master/extras/docs/RefManual.md)

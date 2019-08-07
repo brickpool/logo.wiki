@@ -29,8 +29,8 @@ Die Bewässerungssteuerung sollte im regengeschützten Innenbereich und ausschließ
 
 ### Tastenfeld der Hauptebene
 
-- `ESC` - **Time-Taste** zum Einstellern von Datum und Uhrzeit und der Bewässerungszeiten
-- `F1` - **Man.-Taste** zum Manuelles Öffnen / Schließen einzelner Kanäle
+- `ESC` - **Time-Taste** zum Einstellen von Datum und Uhrzeit und der Bewässerungszeiten
+- `F1` - **Man.-Taste** für manuelles Öffnen / Schließen einzelner Kanäle
 - `F2` - **%Run-Time-Taste** zum Aufrufen der %Run-Time-Funktion
 - `F3` - **Rain Off-Taste** für die Auswahl einer Beregnungspause
 
@@ -45,7 +45,7 @@ Die Bewässerungssteuerung sollte im regengeschützten Innenbereich und ausschließ
 
 ## Bedienung
 
-### Manuelle Bewässerung (**Man.** Taste)
+### Manuelle Bewässerung (Man.-Taste)
 
 Die manuelle Bewässerungsdauer kann zwischen 0 bis 59 min. eingestellt werden. Bereits geöffnete Kanäle werden mittels Pfeilen angezeigt. Durch Drücken der **Abbruch-Taste** (`F3`) kann der Vorgang jederzeit beendet werden.
 
