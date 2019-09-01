@@ -1,8 +1,8 @@
 # LOGO! PG Protocol Reference Guide
 
-Rev. Ca
+Rev. Cb
 
-September 2018
+September 2019
 
 ## Preface
 This guide is written for persons who will communicate with a Siemens (TM) _LOGO!_ __0BA4__, __0BA5__ or __0BA6__ using the PG Interface. The PG Interface used an undocumented protocol for program loading, diagnostics, etc. which is referred to here as PG protocol. This guide describes how messages are constructed, and how transactions take place by using the PG protocol. 
@@ -936,30 +936,6 @@ Following are the phase diagrams for establishing the connection for the differe
 :       :        :       :
 +-------+        : .. .. :
 |  (1)  |--(21)->:       : Connection Request
-+-------+        +-------+
-:       :<-(15)--|  (2)  | Error Response
-:       :<-(05)--|       | Error Code Unknown
-+-------+        +-------+
-|  (3)  |--(02)->:       : Read Byte
-|       |--(1f)->:       : Addr HiByte
-|       |--(02)->:       : Addr LoByte
-+-------+        +-------+
-:       :<-(06)--|  (4)  | Acknowledgment
-: .. .. :        +-------+
-:       :<-(03)--|  (5)  | Data Response
-:       :<-(1f)--|       | Addr HiByte
-:       :<-(02)--|       | Addr LoByte
-:       :<-(42)--|       | Ident 0BA5
-: .. .. :        +-------+
-:       :        :       :
-```
->Figure Negotiation Phase __0BA4__
-
-```
-   DTE              DCE
-:       :        :       :
-+-------+        : .. .. :
-|  (1)  |--(21)->:       : Connection Request
 +-------+        : .. .. :
 :       :        :       :
 :       :        :       : -Timeout 1s-
@@ -974,16 +950,40 @@ Following are the phase diagrams for establishing the connection for the differe
 :       :<-(03)--|  (4)  | Data Response
 :       :<-(1f)--|       | Addr HiByte
 :       :<-(02)--|       | Addr LoByte
-:       :<-(40)--|       | Ident 0BA4
+:       :<-(40)--|       | Ident 0BA5
 : .. .. :        +-------+
 :       :        :       :
 ```
 >Figure Negotiation Phase __0BA5__
 
-## Restart `22`
-In the case of a _LOGO!_ device __0BA6__, the execution of further commands is no longer possible after an error (for example, unauthorized memory access; exception code `03`). Additional commands are always answered with an exception code (e.g. _DEVICE TIMEOUT_ `02` or _ILLEGAL ACCESS_ `03`) by the LOGO device. To restart the communication (after an exception response), the _Restart_ command `21` is used.
+```
+   DTE              DCE
+:       :        :       :
++-------+        : .. .. :
+|  (1)  |--(21)->:       : Connection Request
++-------+        +-------+
+:       :<-(15)--|  (2)  | Error Response
+:       :<-(05)--|       | Error Code Unknown
++-------+        +-------+
+|  (3)  |--(02)->:       : Read Byte
+|       |--(1f)->:       : Addr HiByte
+|       |--(02)->:       : Addr LoByte
++-------+        +-------+
+:       :<-(06)--|  (4)  | Acknowledgment
+: .. .. :        +-------+
+:       :<-(03)--|  (5)  | Data Response
+:       :<-(1f)--|       | Addr HiByte
+:       :<-(02)--|       | Addr LoByte
+:       :<-(42)--|       | Ident 0BA4
+: .. .. :        +-------+
+:       :        :       :
+```
+>Figure Negotiation Phase __0BA4__
 
-__Notes:__  The _Restart_ command '21' is currently only confirmed for the _LOGO!_ device __0BA6__.
+## Restart `22`
+In the case of a _LOGO!_ device __0BA6__, the execution of further commands is no longer possible after an error (for example, unauthorized memory access; exception code `03`). Additional commands are always answered with an exception code (e.g. _DEVICE TIMEOUT_ `02` or _ILLEGAL ACCESS_ `03`) by the LOGO device. To restart the communication (after an exception response), the _Restart_ command `22` is used.
+
+__Notes:__  The _Restart_ command `22` is currently only confirmed for the _LOGO!_ device __0BA6__.
 
 
 # Chapter 5 - Errors and Confirmations
@@ -1141,70 +1141,61 @@ This Appendix contains information and suggestions for using the protocol in you
 ## Maximum Query/Response Parameters
 The listings in this section show the maximum amount of data that each controller can request or send in a _DTE_ query, or return in a _LOGO!_ response. All codes are in hexadecimal and the quantities (number of bytes) are in decimal. The correct amount of data (c = _Byte Count_) is a multiple of 4 bytes. 
 
-### Query Parameters List __0BA4__ and __0BA5__
+### Query/Response Parameters List __0BA4__ and __0BA5__
 
 _N_ indicates that it is not supported. _0_ indicates that the command generate no response. 
 
-Command | Description | Query | Response 1)
---- | --- | --- | ---
-`01` | Write Byte Command | 4 | 1
-`02` | Read Byte Command | 3 | 5
-`04` | Write Block Command | 6 + c | 1
-`05` | Read Block Command | 5 | 2 + c
-`12` | Stop Operating | 4 | 1
-`13` | Start Fetch Data | 5 | 70 + c
-`14` | Stop Fetch Data | 4 | 0
-`17` | Operating Mode | 4 | 2
-`18` | Start Operating | 4 | 1
-`20` | Clear Program | N | (0/2)
-`21` | Connection Request | N | (0/2)
-`22` | Restart | N | (0,2)
+Command | Description           | Query       | Response
+------- | --------------------- | ----------- | --------
+`01`    | Write Byte Command    | 4           | 1
+`02`    | Read Byte Command     | 3           | (`03`)
+`03`    | Read Byte Response    | (`02`)      | 5
+`04`    | Write Block Command   | 6 + n       | 1
+`05`    | Read Block Command    | 5           | 2 + n
+`06`    | Acknowledge Response  | (`..`)      | 1
+`06`    | Fetch Data Command    | 1           | (`11`)
+`11`    | Fetch Data Response   | (`13`/`06`) | 70 + n
+`12`    | Stop Operating        | 4           | 1
+`13`    | Start Fetch Data      | 5 + n       | (`11`)
+`14`    | Stop Fetch Data       | 4           | 0
+`15`    | Exception Response    | (`..`)      | 2
+`17`    | Operating Mode        | 4           | 2
+`18`    | Start Operating       | 4           | 1
+`20`    | Clear Program         | N           | (`15`)
+`21`    | Connection Request    | N           | (`15`)
+`22`    | Restart               | N           | (`15`)
 >Figure Maximum Q/R Parameters __0BA4__ and __0BA5__
 
-__Notes:__ 1) The information in brackets applies to different _LOGO!_ Versions (__0BA4__/__0BA5__)
+__Notes:__  
+1) The information in brackets shows the corresponding command code.  
+2) The _LOGO!_ Version __0BA4__ generate no response for command code `20`, `21` and `22`.
 
-### Response Parameter List __0BA4__ and __0BA5__
+### Query/Response Parameter List for __0BA6__
 
-Command | Description | Query 1) | Response
---- | --- | --- | ---
-`03` | Read Byte Response | (`02`) | 5
-`06` | Acknowledge Response | 1 | 1 + n
-`11` | Fetch Data Response | (`13`) | 70 + c
-`15` | Exception Response | (`..`) | 2
->Figure Maximum R Parameters __0BA4__ and __0BA5__
+_0_ indicates that the command generate no response.
 
-__Notes:__ 1) The information in brackets shows the command code to which a response related.
-
-### Query Parameter List for __0BA6__
-
-Command | Description | Query | Response
---- | --- | --- | ---
-`01` | Write Byte Command | 4 | 1
-`02` | Read Byte Command | 3 | 7
-`04` | Write Block Command | 8 + c | 1
-`05` | Read Block Command | 7 | 2 + c
-`12` | Stop Operating | 4 | 1
-`13` | Start Fetch Data | 5 | 80 + c
-`14` | Stop Fetch Data | 4 | 0
-`15` | Exception Response | N | 2
-`17` | Operating Mode | 4 | 2
-`18` | Start Operating | 4 | 1
-`20` | Clear Program | 1 | 2
-`21` | Connection Request | 1 | 6
-`22` | Restart | 1 | 1
+Command | Description           | Query       | Response
+------- | --------------------- | ----------- | --------
+`01`    | Write Byte Command    | 4           | 1
+`02`    | Read Byte Command     | 3           | (`03`)
+`03`    | Read Byte Response    | (`02`)      | 7
+`04`    | Write Block Command   | 8 + n       | 1
+`05`    | Read Block Command    | 7           | 2 + n
+`06`    | Acknowledge Response  | (`..`)      | 1
+`06`    | Fetch Data Command    | 1           | (`11`)
+`11`    | Fetch Data Response   | (`13`/`06`) | 80 + n
+`12`    | Stop Operating        | 4           | 1
+`13`    | Start Fetch Data      | 5 + n       | (`11`)
+`14`    | Stop Fetch Data       | 4           | 0
+`15`    | Exception Response    | (`..`)      | 2
+`17`    | Operating Mode        | 4           | 2
+`18`    | Start Operating       | 4           | 1
+`20`    | Clear Program         | 1           | 2
+`21`    | Connection Request    | 1           | 6
+`22`    | Restart               | 1           | 1
 >Figure Maximum Q/R Parameters __0BA6__
 
-### Response Parameter List for __0BA6__
-
-Command | Description | Query 1) | Response
---- | --- | --- | ---
-`03` | Read Byte Response | (`02`) | 7
-`06` | Acknowledge Response | 1 | 1 + n
-`11` | Fetch Data Response | (`13`) | 80 + c
-`15` | Exception Response | (`..`) | 2
->Figure Maximum R Parameters __0BA6__
-
-__Notes:__ 1) The information in brackets shows the command code to which a response related.
+__Notes:__ The information in brackets shows the corresponding command code.
 
 ## Estimating Serial Transaction Timing
 
