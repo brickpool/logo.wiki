@@ -1,8 +1,8 @@
 # LOGO! TD Protokoll Referenz Handbuch
 
-Ausgabe An
+Ausgabe Ao
 
-Juli 2019
+September 2019
 
 ## Vorwort
 Mit der Einführung der 7. _LOGO!_ Generation __0BA6__ im Jahre 2008 hat _Siemens_ die Möglichkeit geschaffen ein abgesetztes Text-Display via seriellen Kabel anzuschalten. Durch Einsatz des Displays wurden die Einsatzgebiete der _LOGO!_ Kleinsteuerung erweitert. Das Display bietet neben dem Anzeigen von Meldungen auch die Bedienung und Parametrisierung im Betriebsmodus _RUN_. Leider wurde das verwendete Kommunikationsprotokoll von _Siemens_ nicht offengelegt, daher ist diese Funktionserweiterung für die Anschaltung an andere Kommunikationsnetze bislang unmöglich. Im _Siemens Technical Forum_ wurde ein Teil des Protokolls bereits entschlüsselt. Durch eigene Versuche konnten diese bestätigt und ergänzt werden. Die Ergebnisse wurden in Form des vorliegenden Handbuches dokumentiert. 
@@ -99,9 +99,9 @@ Die Beschreibung erfolgt nach dem oben genannten ISO/OSI Schichtenmodell aufgeba
 
 Bei der _TD_-Schnittstelle handelt es sich um eine kabelgebundene _PROFIBUS-DP_ (DP = Dezentrale Peripherie) Variante, wo die Anschaltung auf Layer 1 nach Standard TIA/EIA-485 erfolgt. RS-485 gilt als sehr störfest, ermöglicht Übertragungsraten bis 12 MBaud und ist ein wichtiger Standard in industriellen Feldbus-Anwendungen und ist daher auch beim _PROFIBUS-DP_ als Grundversion für Anwendungen im Bereich der Fertigungstechnik, Gebäudeleittechnik und Antriebstechnik festgelegt.
 
-Die Datenübertragung erfolgt über ein abgeschirmtes, verdrilltes Leiterpaar. Wie beim _PROFIBUS_ werden hierfür die Pins 3 und 8 von 9-poligen D-Sub-Stecker benutzt. Durch die galvanische Trennung im _TD_-Kabel (mittels Optokoppler) wird jedoch zusätzlich das Mitführen der Masseleitung (Pin 5) und einer positiven Spannung (von 3,3V an Pin 1) notwendig. Die Spannungsversorgung vom _TD_  mit 3,3V und die inkompatible Pin-Belegung zum _PROFIBUS_ (5V an Pin 6) macht daher eine Anschaltung des _TD_ an einem _PROFIBUS_-Netzwerk nicht möglich.  
+Die Datenübertragung erfolgt über ein abgeschirmtes, verdrilltes Leiterpaar. Wie beim _PROFIBUS_ werden hierfür die Pins 3 und 8 von 9-poligen D-Sub-Stecker benutzt. Durch die galvanische Trennung im _TD_-Kabel (mittels Optokoppler) wird jedoch zusätzlich das Mitführen der Masseleitung (Pin 5) und einer Leitung für die positive Spannung (von 3,3V an Pin 1) notwendig. Die Spannungsversorgung vom _TD_  mit 3,3V und die inkompatible Pin-Belegung zum _PROFIBUS_ (5V an Pin 6) macht daher eine direkte Anschaltung des _TD_ an einem _PROFIBUS_-Netzwerk nicht möglich. 
 
-Bei einem _PROFIBUS_ können Bitraten von 9600 Baud bis 12 MBaud projektiert werden. Die Baudrate bei der _TD_-Schnittstelle ist jedoch auf 19.200 Baud festgelegt. Bei einer Übertragungsrate von 19.200 Baud ist eine theoretische Reichweite von bis zu 1200m möglich. Das eingesetzte _TD_-Kabel weicht jedoch beim Aderdurchmesser, -querschnitt, Wellenwiderstand und Kapazitätsbelag ab. Zudem erfolgt die Spannungsversorgung der Optokoppler im _TD_-Kabel vom _TD_ mit (nur) 3,3V. Daher sind in der Praxis, ohne geeignete Anpassungen (z.B. abgesetzte 3,3V Spannungsversorgung für die Optokoppler), nur Längen bis ca. 20m möglich. 
+Bei einem _PROFIBUS_ können Bitraten von 9600 Baud bis 12 MBaud genutzt werden. Die Baudrate bei der _TD_-Schnittstelle ist jedoch auf 19.200 Baud festgelegt. Bei einer Übertragungsrate von 19.200 Baud ist eine theoretische Reichweite von bis zu 1200m möglich. Das eingesetzte _TD_-Kabel weicht jedoch beim Aderdurchmesser, -querschnitt, Wellenwiderstand und Kapazitätsbelag ab. Zudem erfolgt die Spannungsversorgung der Optokoppler im _TD_-Kabel vom _TD_ mit (nur) 3,3V. Daher sind in der Praxis, ohne geeignete Anpassungen (z.B. abgesetzte 3,3V Spannungsversorgung für die Optokoppler), nur Längen bis ca. 20m möglich. 
 
 Das eingesetzte Übertragungsverfahren ist halbduplex, asynchron und zeichenorientiert. Die Daten werden innerhalb eines 11 Bit-Zeichenrahmens im NRZ-Code (Non Return to Zero) übertragen, beginnend mit einem Startbit, das logisch Null ist. Die Zeichenübertragung endet mit einem Stoppbit, das immer eine logische Eins enthält. Auf das Startbit folgt die zu übertragenden Information als Datenbits. Nach den Datenbits und vor dem Stoppbit wird ein Paritätsbit gesendet. Die Zahl der Datenbits beträgt bei der _TD_-Schnittstelle 8 Bit, wobei das niederwertigste Bit (LSB) immer direkt nach dem Startbit und das höchstwertige Bit (MSB) als letztes Datenbit gesendet wird. Die Datenübertragung bedient sich des Zeichenvorrates von `00` bis `FF`. Es werden nicht einzelne Zeichen, sondern Telegramme, bestehend aus Zeichenketten, übertragen (siehe [Schicht 2](#schicht2)).
 
@@ -121,7 +121,7 @@ Bedeutung der Abkürzungen:
 - P: Paritätsbit
 - SP: Stoppbit (immer logisch `1`)
 
-Zusammen gefasst lautet die Spezifikation für die Kommunikation über die TD-Schnittstelle:
+Zusammengefasst lautet die Spezifikation für die Kommunikation über die TD-Schnittstelle:
 
 ### Kabel / Stecker:
 - 4-adrig
@@ -185,7 +185,7 @@ SD4       | `DC`       | Start Delimiter _"Token"_
 SC        | `E5`       | Single Character 
 >Tabelle: Übersicht der Telegramme
 
-Von den fünf genannten Telegrammen, wird (nach aktuellem Kenntnisstand) für die Kommunikation vom _TD_ zum _LOGO!_ nur das _SD2_ Telegramm (Telegramm mit variabler Datenlänge) verwendet.
+Von den fünf genannten Telegrammen, wird (nach aktuellem Kenntnisstand) für die Kommunikation zwischen _TD_ und _LOGO!_ nur das _SD2_ Telegramm (Telegramm mit variabler Datenlänge) verwendet.
 
 Folgend der Aufbau des _SD2_ Telegrams:
 ```
@@ -219,6 +219,23 @@ Das PROFIBUS-Buszugriffsprotokoll (FDL) stellt den _PROFIBUS_-Anwendungsprotokol
 - CSRD (Cyclic SRD)
 
 Von den vier möglichen Diensten werden von _PROFIBUS-DP_ nur die Dienste _SDN_ und _SRD_ genutzt. Für die Kommunikation vom _TD_ zum _LOGO!_ wird ausschließlich der _SDN_ Dienst (`06`) verwendet. Hierbei sendet das _TD_ eine auf Schicht 2 nicht zu quittiertende Nachricht an die _LOGO!_ Kleinsteuerung.
+
+Zusammengefasst erfolgt die Kommunikation auf Schicht 2 zwischen _TD_ und _LOGO!_ nach folgender Spezifikation:
+
+### Telegramme
+- [ ] SD1
+- [x] SD2
+- [ ] SD3
+- [ ] SD4
+- [ ] SC
+
+### Adressierung
+- [ ] Punkt-zu-Punkt (0..126)
+- [x] Broadcast (127)
+
+### Anwendungsprotokolle
+- [x] SDN
+- [ ] SRD
 
 ----------
 
@@ -1049,7 +1066,7 @@ Speicherbedarf: 12 -- 12 -- 12 -- 12 --- 4 -- 20 --- 8 --- 8 --- 8 --- 8
 HEX (Lo Hi): 30 01 34 01 3C 01 44 01 4C 01 54 01 58 01 5C 01 FF FF 60 01
 HEX (Hi,Lo): 01,30 01,34 01,3C 01,44 01,4C 01,54 01,58 01,5C FF,FF 01,60
 Dezimal:     304   308   316   324   332   340   344   348   n/a   352
-Speicherbedarf:  4 --- 8 --- 8 --- 8 --- 8 --- 4 --- 4 ------ 8 ----- 12
+Speicherbedarf:  4 --- 8 --- 8 --- 8 --- 8 --- 4 --- 4 ------ 4 ----- 12
 ```
 >Abb.: Register für Funktionsblöcke
 
@@ -1072,7 +1089,7 @@ Zeiger | Block-Nr | Speicher
 014C   | B015     | 8 Bytes
 0154   | B016     | 4 Bytes
 0158   | B017     | 4 Bytes
-015C   | B018     | 8 Bytes
+015C   | B018     | 4 Bytes
 n/a *) | B019     | 0 Bytes
 0160   | B020     | 12 Bytes
 >Tab: Übersicht Register Funktionsblöcke
