@@ -1,8 +1,8 @@
 # LOGO! PG Protocol Reference Guide
 
-Rev. Cb
+Rev. Cc
 
-September 2019
+December 2019
 
 ## Preface
 This guide is written for persons who will communicate with a Siemens (TM) _LOGO!_ __0BA4__, __0BA5__ or __0BA6__ using the PG Interface. The PG Interface used an undocumented protocol for program loading, diagnostics, etc. which is referred to here as PG protocol. This guide describes how messages are constructed, and how transactions take place by using the PG protocol. 
@@ -448,7 +448,7 @@ Address | `05 70` | 16bit Address
 Byte Count | `00 10` | Number of bytes 16 (dec)
 >Figure Example _Read Block_ Query
 
-__Notes:__ 1) The _LGOG!_ sends an response (normally Ack `06`) immediately after receiving the command code `05`.
+__Notes:__ 1) The _LOGO!_ sends an response (normally Ack `06`) immediately after receiving the command code `05`.
 
 ### Response
 The data in the response message is sent as hexadecimal binary content. The number of data bytes sent corresponds to the requested number of bytes.
@@ -516,13 +516,13 @@ Function | Name | __0BA4__ | __0BA5__ | __0BA6__
 ## Stop Operating `12`
 
 ### Description
-Send to _LOGO!_ to change the operation mode to _STOP_
+Send to _LOGO!_ to change the operation mode to _STOP_.
 
 ### Query
 
 Command | Function | Trailer
---- | --- | --- 
-1 byte | 2 bytes | 1 byte 
+--- | --- | ---
+1 byte | 2 bytes | 1 byte
 Control Code | Function Code | End Delimiter
 >Figure Function Message Frame
 
@@ -688,7 +688,7 @@ The following diagram illustrates the continuously data reading (including start
 | .. .. |        :       :
 |       |--(aa)->:       : End Delimiter
 +-------+        +-------+
-:       :<-(06)->|  (2)  | Acknowledgment
+:       :<-(06)--|  (2)  | Acknowledgment
 : .. .. :        +-------+
 :       :<-(55)--|  (3)  | Control Command
 : .. .. :        | .. .. |
@@ -759,7 +759,37 @@ The following diagram illustrates the continuously data reading (including start
 ## Stop Fetch Data `14`
 
 ### Description
-The execution of this command terminates the _Cyclic Fetch Data_ mode. There are no further return data and any remaining data are discarded.
+The execution of this command terminates the _Cyclic Fetch Data_ mode.
+
+### Query
+
+Command | Function | Trailer
+--- | --- | ---
+1 byte | 2 bytes | 1 byte
+Control Code | Function Code | End Delimiter
+>Figure Function Message Frame
+
+Here is an example how to stop fetching data:
+
+Field Name | Code \(hex\) | Meaning
+--- | --- | ---
+Command | `55` | Control
+Function | `14 14` | Stop Fetch Data
+Trailer | `aa` | End Delimiter
+>Figure Example _Stop Fetch Data_ Query
+
+### Response
+
+There are no further return data and any remaining data are discarded for _LOGO!_ __0BA4__ and __0BA5__. Only the _LOGO!_ version __0BA6__ sends a confirmation that the device has completed the command successfully.
+
+Here is an example of a __0BA6__ response to the query above:
+
+Field Name | Code \(hex\) | Meaning
+--- | --- | ---
+Command | `06` | Acknowledgment
+>Figure Example _Stop Fetch Data_ Response
+
+__Notes:__  only for the _LOGO!_ device __0BA6__ confirmes with an acknowledgment.
 
 The following diagram illustrates the termination of fetching data:
 ```
@@ -787,11 +817,18 @@ The following diagram illustrates the termination of fetching data:
 : .. .. :        | .. .. |
 :       :<-(aa)--|       | End Delimiter
 +-------+        +-------+
-| (n+3) |--(14)->:       : Stop Fetch Data
-+-------+        : .. .. :
+| (n+3) |--(55)->:       : Control Command
+| .. .. |        : .. .. :
+|       |--(14)->:       : Stop Fetch Data
+|       |--(14)->:       :
+| .. .. |        : .. .. :
+|       |--(aa)->:       : End Delimiter
++-------+        +-------+
+:       :<-(06)--| (n+4) | Acknowledgment
+: .. .. :        +-------+
 :       :        :       :
 ```
->Figure Flow Diagram of a Stop Fetch Data Command `14`
+>Figure Flow Diagram of a _Stop Fetch Data_ Command `14`
 
 ## Operating Mode `17`
 
