@@ -1,9 +1,9 @@
 # Undocumented LOGO! **0BA5**
 ## Aufbau, Funktionsweise und Programmierung
 
-Ausgabe Ax
+Ausgabe Ay
 
-September 2019
+December 2019
 
 ## Vorwort
 Dieses Handbuch beschreibt die Interna einer _LOGO!_ Kleinsteuerung Version **0BA5**, um unter Nutzung der PG-Schnittstelle darauf zuzugreifen. Die PG-Schnittstelle verwendet hierzu ein nicht dokumentiertes Protokoll zum Programm laden, lesen und zur Diagnose. 
@@ -537,29 +537,29 @@ _R_ lesender Zugriff, _W_ schreibender Zugriff
 ### Parameter
 | Beispiel       | Adresse              | Länge |   |                                                          |
 |----------------|----------------------|-------|---|----------------------------------------------------------|
-|                | [0522](#0522)        | 1     | W |                                                          |
-|                | [0552](#0552)        | 1     |   | Displayinhalt nach Netz-Ein                              |
-| 05 53 00 00 05 | [0553](#0553) - 0557 | 5     |   | Einstellung des Analogausgangs im Betriebszustand _STOP_ |
+| 01 05 22 00    | [0522](#0522)        | 1     | W |                                                          |
+| 02 05 52       | [0552](#0552)        | 1     |   | Displayinhalt nach Netz-Ein                              |
+| 05 05 53 00 05 | [0553](#0553) - 0557 | 5     |   | Einstellung der Analogausgänge im Betriebszustand _STOP_ |
 | 02 05 5E       | [055E](#055E)        | 1     |   | Schaltprogramm Checksum HiByte                           |
 | 02 05 5F       | [055F](#055E)        | 1     |   | Schaltprogramm Checksum LoByte                           |
-| 05 66 00 00 0A | 0566 - 056F          | 10    |   | Passwortspeicherbereich                                  |
-| 05 70 00 00 10 | [0570](#0570) - 057F | 16    |   | Programmname                                             |
-|                | 0580 - 05BF          | 64    |   | = 00 (64 = 0040h)                                        |
+| 05 05 66 00 0A | 0566 - 056F          | 10    |   | Passwortspeicherbereich                                  |
+| 05 05 70 00 10 | [0570](#0570) - 057F | 16    |   | Programmname                                             |
+| 02 05 80       | 0580 - 05BF          | 64    |   | = 00 (64 = 0040h)                                        |
 
 ### Textbausteine
 | Beispiel       | Adresse              | Länge |                                              |
 |----------------|----------------------|-------|----------------------------------------------|
-| 05 C0 00 00 40 | [05C0](#05C0) - 05FF | 64    | Verweis auf Blockname                        |
+| 05 05 C0 00 40 | [05C0](#05C0) - 05FF | 64    | Verweis auf Blockname                        |
 | 05 06 00 02 00 | [0600](#0600) - 07FF | 512   | Blocknamen 8 Zeichen                         |
 | 05 08 00 02 80 | [0800](#0800) - 0A7F | 640   | 10 Meldetexte; jeweils 64 Bytes pro Textfeld |
-|                | 0A80 - 0BFF          | 384   | = 00 (384 = 0180h)                           |
+| 05 0A 80 01 80 | 0A80 - 0BFF          | 384   | = 00 (384 = 0180h)                           |
 
 ### Indirekte Adressierung
 | Beispiel       | Adresse              | Länge |                                                 |
 |----------------|----------------------|-------|-------------------------------------------------|
 | 05 0C 00 00 14 | [0C00](#0C00) - 0C13 | 20    | Verweis auf Ausgänge, Merker (0E20 - 0EE8)      |
 | 05 0C 14 01 04 | [0C14](#0C14) - 0D17 | 260   | Verweis auf Programmzeilenspeicher (130 Blöcke) |
-|                | 0D18 - 0E1F          | 264   | = 00 (264 = 0108h)                              |
+| 02 0D 18       | 0D18 - 0E1F          | 264   | = 00 (264 = 0108h)                              |
 
 ### Schaltprogramm
 | Beispiel       | Adresse              | Länge |                                                     |
@@ -572,33 +572,33 @@ _R_ lesender Zugriff, _W_ schreibender Zugriff
 | 05 0E E8 07 D0 | [0EE8](#0EE8) - 16B7 | 2000  | Programmzeilenspeicher                              |
 
 ### Firmware
-| Beispiel | Adresse              | Länge |   |                       |
-|----------|----------------------|-------|---|-----------------------|
-| 02 1F 00 | 1F00                 | 1     |   | = 04                  |
-| 02 1F 01 | 1F01                 | 1     |   | = 00                  |
-| 02 1F 02 | [1F02](#1F02)        | 1     | R | Ident Nummer          |
-| 02 1F 03 | [1F03](#1F02) - 1F08 | 6     | R | Revision der Firmware |
+| Beispiel | Adresse              | Länge |   |                          |
+|----------|----------------------|-------|---|--------------------------|
+| 02 1F 00 | 1F00                 | 1     | R | = 04 (Passwort Zugriff?) |
+| 02 1F 01 | 1F01                 | 1     | R | = 00 (Passwort Zugriff?) |
+| 02 1F 02 | [1F02](#1F02)        | 1     | R | Ident Nummer             |
+| 02 1F 03 | [1F03](#1F02) - 1F08 | 6     | R | Revision der Firmware    |
 
-### Systemfunktion Hardware-Uhr, S/W
+### Systemfunktion Uhr, S/W, Stundenzähler
 | Beispiel    | Adresse       | Länge |   |                         |
 |-------------|---------------|-------|---|-------------------------|
-|             | 4100          | 1     | W |                         |
 | 01 43 00 00 | [4300](#FB00) | 1     | W | Werte speichern: RTC=00 |
 | 01 43 01 00 | [4301](#FB00) | 1     | W | Werte speichern: S/W=00 |
 | 01 44 00 00 | [4400](#FB00) | 1     | W | Werte laden: RTC=00     |
 | 01 44 01 00 | [4400](#FB00) | 1     | W | Werte laden: S/W=00     |
 
-### Systemfunktion Passwort
-| Beispiel    | Adresse       | Länge |   |                                            |
-|-------------|---------------|-------|---|--------------------------------------------|
-| 01 47 40 00 | 4740          | 1     | W | = 00, Passwort lesen/setzen initialisieren |
-| 01 48 00 00 | 4800          | 1     | W | = 00, Password lesen/setzen abgeschlossen  |
-| 02 48 FF    | [48FF](#48FF) | 1     | R | Passwort vorhanden?                        |
+### Systemfunktion Passwortschutz
+| Beispiel    | Adresse       | Länge |   |                        |
+|-------------|---------------|-------|---|------------------------|
+| 01 41 00 00 | [4100](#4100) | 1     | W | = 00, Schutzstufe 3    |
+| 01 47 40 00 | [4740](#4100) | 1     | W | = 00, Schutzstufe 1    |
+| 01 48 00 00 | [4800](#4100) | 1     | W | = 00, Schutzstufe 2    |
+| 02 48 FF    | [48FF](#48FF) | 1     | R | Passwort erforderlich? |
 
-### Parameter Hardware-Uhr
+### Parameter Zeit/Hardware-Uhr
 | Beispiel    | Adresse              | Länge |                                            |
 |-------------|----------------------|-------|--------------------------------------------|
-| 02 FB 00    | [FB00](#FB00) - FB05 | 6     | Hardware-Uhr, Sommer-/Winterzeitumstellung |
+| 02 FB 00    | [FB00](#FB00) - FB05 | 6     | Uhr, Sommer-/Winterzeit, Stundenzähler     |
 
 **Hinweis:**
 Maximaler Bereich = `05 0E 20 08 98` = Adr. `0E20` - `16B7` = 2000 Bytes
@@ -679,7 +679,7 @@ AQn:
 
 ## <a name="0570"></a>Programmname
 
-Speicherbereich: 0570, 10 Bytes
+Speicherbereich: 0570, 16 Bytes
 
 Zugriffsmethode: Lesen und Schreiben
 
@@ -885,12 +885,49 @@ Read Byte | HEX | DEC | ASCII
 
 Firmware = V2.02.02
 
-## <a name="48FF"></a>Passwort vorhanden
-_LOGO!_ **0BA5** bietet einen Passwortschutz, um den Zugriff auf das Schaltprogramm einzuschränken. Durch das Einrichten eines Passworts kann nur nach Eingabe eines Passwortes auf das Schaltprogramm und bestimmte Parameter zugegriffen werden. Ohne Passwort ist der uneingeschränkte Zugriff auf die _LOGO!_ Ressourcen möglich.
+## <a name="4100"></a>Schutzstufe
+Die _LOGO!_ Steuerung bietet drei verschiedene Schutzstufen mit unterschiedlichen Zugriffseinschränkungen. Jede Schutzstufe lässt auch ohne Eingabe eines Passworts den Zugriff auf bestimmte Funktionen zu. Die Voreinstellung ist die Schutzstufe 3 (Mindestrechte).
+
+Die Schutzstufe 2 (Teilrechte) kann durch einen Schreibzugriff auf den Speicherbereich `4800` erlangt werden. Die Schutzstufe 1 (Alle Rechte) kann durch einen Schreibzugriff auf den Speicherbereich `4740` erlangt werden. Besteht ein Passwortschutz, fordert LOGO!Soft Comfort zur Passworteingabe auf, um die jeweilige Schutzstufe zu setzen.
+
+- Schutzstufe **1**: Alle Rechte (z.B. Schaltprogramm schreiben)
+- Schutzstufe **2**: Teilrechte (z.B. Schaltprogramm lesen)
+- Schutzstufe **3**: Mindestrechte (z.B. Start/Stop)
+
+Nachdem eine Schutzstufe aktiviert wurde, bleibt die Schutzstufe der _LOGO!_ maximal eine Minute lang wirksam. Durch Schreibzugriff auf den Speicherbereich `4100` gelangt man in die voreingestellte Schutzstufe 3 (Mindestrechte).
+
+### Schutzstufe 3
+
+Befehl:
+```
+send> 01 41 00 00
+recv< 06
+```
+
+### Schutzstufe 2
+
+Befehl:
+```
+send> 01 48 00 00
+recv< 06
+```
+
+### Schutzstufe 1
+
+Befehl:
+```
+send> 01 47 40 00
+recv< 06
+```
+
+## <a name="48FF"></a>Passwort erforderlich
+_LOGO!_ **0BA5** bietet einen Passwortschutz, um den Zugriff auf das Schaltprogramm einzuschränken. Durch das Einrichten eines Passworts kann nur nach Eingabe eines Passwortes auf das Schaltprogramm und bestimmte Parameter zugegriffen werden. Ohne Passwort ist der uneingeschränkte Zugriff auf die _LOGO!_ Ressourcen möglich, abhängig von der gesetzten Schutzstufe.
 
 Das Passwort hat eine Länge von 10 Zeichen. Groß- und Kleinschreibung spielt beim Passwort keine Rolle, da das Passwort in Großbuchstaben abgespeichert wird. Das Passwort ist ein Parameter (vergl. _S7_ SZL-ID W#16#0232 Index W#16#0004) und wird beim Übertragen des Schaltprogramms auf die _LOGO!_ ebenfalls übertragen und dort gespeichert. 
 
-### Passwort gesetzt?
+Um auf das Passwort zuzugreifen muss mindestens die Schutzstufe 2 eingestellt sein. 
+
+### Passwort erforderlich?
 
 Befehl:
 ```
@@ -2088,7 +2125,7 @@ Bc: 16bit-Wert; Anzahl Datenbytes (inkl. Extrabytes)
    \ /
    / \
   B1 B2
-  00 4A = 74 (DEC)
+  00 44 = 68 (DEC)
 
 Chk: Schaltprogramm Checksum
 C1: Anzahl Bytes für Blöcke
