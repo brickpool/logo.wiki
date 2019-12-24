@@ -670,7 +670,7 @@ Trailer | `aa` | End Delimiter
 
 
 ### Cyclic Data Reading
-If a confirmation code `06` is sent by the _DTE_ to the _LOGO!_ device within 600 ms, the _LOGO!_ device sends updated data (_Cyclic Fetch Data_). To stop the continuously data reading the Control Code `14` (_Stop Fetch Data_) must be sent. 
+If a confirmation code `06` is sent by the _DTE_ to the _LOGO!_ device within 600 ms, the _LOGO!_ device sends updated data (_Cyclic Fetch Data_). To stop the continuously data reading the Function Code `14` (_Stop Fetch Data_) should be sent.
 
 The distance between the data transfers (scan distance) depends on the cycle time of the _LOGO!_ device and the number of requested data (byte count). The data of the inputs and outputs as well as the flags are always read out as a block. The scan distance is about 200 ms (byte count = 0), so valid cycle times are greater than 200 ms. For a shorter cycle time, the requesting _DTE_ system will not receive all data. 
 
@@ -753,7 +753,7 @@ The following diagram illustrates the continuously data reading (including start
 : .. .. :        +-------+
 :       :        :       :
 ```
->Figure Flow Diagram of Cyclic Fetch Data
+>Figure Flow Diagram of _Cyclic Fetch Data_
 
 
 ## Stop Fetch Data `14`
