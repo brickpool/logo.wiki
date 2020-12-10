@@ -1,8 +1,8 @@
 # LOGO! PG Protocol Reference Guide
 
-Rev. Cc
+Rev. Cd
 
-December 2019
+December 2020
 
 ## Preface
 This guide is written for persons who will communicate with a Siemens (TM) _LOGO!_ __0BA4__, __0BA5__ or __0BA6__ using the PG Interface. The PG Interface used an undocumented protocol for program loading, diagnostics, etc. which is referred to here as PG protocol. This guide describes how messages are constructed, and how transactions take place by using the PG protocol. 
@@ -1180,7 +1180,7 @@ The listings in this section show the maximum amount of data that each controlle
 
 ### Query/Response Parameters List __0BA4__ and __0BA5__
 
-_N_ indicates that it is not supported. _0_ indicates that the command generate no response. 
+_N_ indicates that it is not supported. _0_ indicates that the command generate no response. _( `XX` )_ indicates the corresondending command code. 
 
 Command | Description           | Query       | Response
 ------- | --------------------- | ----------- | --------
