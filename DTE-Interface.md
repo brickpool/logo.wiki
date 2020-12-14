@@ -1,6 +1,6 @@
 # DTE-Interface for connecting the LOGO! PC cable
 
-Rev. Ba
+Rev. Bb
 
 December 2020
 
@@ -39,9 +39,10 @@ __Note:__ 1) DB9 Pin 6 have to be bridged to VCC to power the electronics in the
 >Figure _PIN Layout_ incl. the Grove connector
 
 ### Usefull links
-- [Mini RS232 to TTL Converter Module Board](https://www.google.com/search?q=mini+rs232+to+ttl converter "Google search")
+- [Mini RS232 to TTL Converter Module Board](https://www.google.com/search?q=mini+rs232+to+ttl+converter "Google search")
 
 [RS232converter]: https://github.com/brickpool/logo/blob/master/extras/images/RS232_to_TTL_converter.jpg "RS232 to TTL Converter"
 
 [PinAssignmentDB9]: https://github.com/brickpool/logo/blob/master/extras/images/Pin_Assignment_DB9.jpg "Pin Assignment"
+
 [PinAssignment]: https://github.com/brickpool/logo/blob/master/extras/images/Pin_Assignment.jpg "Pin Assignment"
