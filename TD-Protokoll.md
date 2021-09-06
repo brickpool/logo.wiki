@@ -1,8 +1,8 @@
 # LOGO! TD Protokoll Referenz Handbuch
 
-Ausgabe Ao
+Ausgabe Ap
 
-September 2019
+September 2021
 
 ## Vorwort
 Mit der Einführung der 7. _LOGO!_ Generation __0BA6__ im Jahre 2008 hat _Siemens_ die Möglichkeit geschaffen ein abgesetztes Text-Display via seriellen Kabel anzuschalten. Durch Einsatz des Displays wurden die Einsatzgebiete der _LOGO!_ Kleinsteuerung erweitert. Das Display bietet neben dem Anzeigen von Meldungen auch die Bedienung und Parametrisierung im Betriebsmodus _RUN_. Leider wurde das verwendete Kommunikationsprotokoll von _Siemens_ nicht offengelegt, daher ist diese Funktionserweiterung für die Anschaltung an andere Kommunikationsnetze bislang unmöglich. Im _Siemens Technical Forum_ wurde ein Teil des Protokolls bereits entschlüsselt. Durch eigene Versuche konnten diese bestätigt und ergänzt werden. Die Ergebnisse wurden in Form des vorliegenden Handbuches dokumentiert. 
