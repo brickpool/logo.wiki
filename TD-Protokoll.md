@@ -607,7 +607,7 @@ Darstellungsformat _Init Start_:
                                  [01 [Bc ] Op D1 D2 D3 ... ]
 
 Bc: Byte Count (Typ Word, Big Endian)
-Op: Opcode 03h = Diagnosis
+Op: Opcode 01h = Init Start
 Dn: Datenbyte an Stelle n (n = 1..66)
     bislang immer FF; Bedeutung unbekannt
 ```
@@ -637,7 +637,7 @@ Darstellungsformat _Init Complete_:
                                  [01 [Bc ] Op Rc]
 
 Bc: Byte Count (Typ Word, Big Endian)
-Op: Opcode 03h = Diagnosis
+Op: Opcode 02h = Init Complete
 D1: Datenbyte an Stelle 1
     bislang immer 01; Bedeutung unbekannt
 Rc: Response Code 06h = Ack
